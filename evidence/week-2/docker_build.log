@@ -1,0 +1,111 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.22kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 14.15kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#5 sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 10.37kB / 10.37kB done
+#5 sha256:807598ca5fc229ee3c3df79960185d05138befcd43ebc337d0a0ac3d19612285 1.75kB / 1.75kB done
+#5 sha256:9d7e0f964ba1348eed5805424131844dd261277ec623f70cf9adbebcf3e08cac 5.49kB / 5.49kB done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 7.34MB / 29.84MB 0.1s
+#5 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.1s done
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 3.15MB / 14.47MB 0.1s
+#5 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 0B / 248B 0.1s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 16.78MB / 29.84MB 0.2s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 11.53MB / 14.47MB 0.2s
+#5 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 0.1s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 0.3s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB 0.3s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 2.2s done
+#5 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4
+#5 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0.4s done
+#5 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808
+#5 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 1.7s done
+#5 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea
+#5 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea done
+#5 DONE 5.7s
+
+#6 [2/5] RUN pip install --no-cache-dir         torch==2.5.1 torchvision==0.20.1         --index-url https://download.pytorch.org/whl/cpu
+#6 2.594 Looking in indexes: https://download.pytorch.org/whl/cpu
+#6 2.738 Collecting torch==2.5.1
+#6 2.774   Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.5.1%2Bcpu-cp311-cp311-linux_x86_64.whl (174.7 MB)
+#6 5.002      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 174.7/174.7 MB 250.4 MB/s eta 0:00:00
+#6 5.784 Collecting torchvision==0.20.1
+#6 5.800   Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.20.1%2Bcpu-cp311-cp311-linux_x86_64.whl (1.8 MB)
+#6 5.815      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 143.5 MB/s eta 0:00:00
+#6 5.873 Collecting filelock (from torch==2.5.1)
+#6 5.894   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+#6 5.934 Collecting typing-extensions>=4.8.0 (from torch==2.5.1)
+#6 5.937   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#6 5.970 Collecting networkx (from torch==2.5.1)
+#6 5.973   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+#6 5.984 Collecting jinja2 (from torch==2.5.1)
+#6 5.987   Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#6 6.027 Collecting fsspec (from torch==2.5.1)
+#6 6.031   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+#6 6.059 Collecting sympy==1.13.1 (from torch==2.5.1)
+#6 6.062   Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+#6 6.673 Collecting numpy (from torchvision==0.20.1)
+#6 6.677   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#6 7.052 Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.20.1)
+#6 7.055   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#6 7.080 Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1)
+#6 7.090   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+#6 7.234 Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1)
+#6 7.239   Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#6 7.280 Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+#6 7.310    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 235.5 MB/s eta 0:00:00
+#6 7.315 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#6 7.343    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 274.8 MB/s eta 0:00:00
+#6 7.348 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#6 7.350    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 223.1 MB/s eta 0:00:00
+#6 7.354 Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+#6 7.356    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162.5/162.5 kB 294.7 MB/s eta 0:00:00
+#6 7.359 Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#6 7.362    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 301.0 MB/s eta 0:00:00
+#6 7.367 Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+#6 7.369    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 318.0 MB/s eta 0:00:00
+#6 7.372 Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+#6 7.381    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 305.5 MB/s eta 0:00:00
+#6 7.384 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#6 7.450    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 282.3 MB/s eta 0:00:00
+#6 7.455 Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#6 7.458 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#6 7.462    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 355.0 MB/s eta 0:00:00
+#6 7.816 Installing collected packages: mpmath, typing-extensions, sympy, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision
+#6 30.68 Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 numpy-2.4.6 pillow-13.0.0 sympy-1.13.1 torch-2.5.1+cpu torchvision-0.20.1+cpu typing-extensions-4.16.0
+#6 30.68 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#6 DONE 31.1s
+
+#7 [3/5] RUN python -c "from torchvision.models import resnet18, ResNet18_Weights; resnet18(weights=ResNet18_Weights.DEFAULT)"
+#7 44.53 Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /opt/torch/hub/checkpoints/resnet18-f37072fd.pth
+#7 44.68 0.3%0.6%0.8%1.1%1.4%1.7%2.0%2.2%2.5%2.8%3.1%3.4%3.6%3.9%4.2%4.5%4.8%5.0%5.3%5.6%5.9%6.2%6.4%6.7%7.0%7.3%7.6%7.8%8.1%8.4%8.7%9.0%9.2%9.5%9.8%10.1%10.4%10.6%10.9%11.2%11.5%11.8%12.0%12.3%12.6%12.9%13.2%13.4%13.7%14.0%14.3%14.6%14.8%15.1%15.4%15.7%16.0%16.2%16.5%16.8%17.1%17.4%17.6%17.9%18.2%18.5%18.8%19.0%19.3%19.6%19.9%20.2%20.4%20.7%21.0%21.3%21.6%21.8%22.1%22.4%22.7%23.0%23.2%23.5%23.8%24.1%24.4%24.6%24.9%25.2%25.5%25.7%26.0%26.3%26.6%26.9%27.1%27.4%27.7%28.0%28.3%28.5%28.8%29.1%29.4%29.7%29.9%30.2%30.5%30.8%31.1%31.3%31.6%31.9%32.2%32.5%32.7%33.0%33.3%33.6%33.9%34.1%34.4%34.7%35.0%35.3%35.5%35.8%36.1%36.4%36.7%36.9%37.2%37.5%37.8%38.1%38.3%38.6%38.9%39.2%39.5%39.7%40.0%40.3%40.6%40.9%41.1%41.4%41.7%42.0%42.3%42.5%42.8%43.1%43.4%43.7%43.9%44.2%44.5%44.8%45.1%45.3%45.6%45.9%46.2%46.5%46.7%47.0%47.3%47.6%47.9%48.1%48.4%48.7%49.0%49.3%49.5%49.8%50.1%50.4%50.7%50.9%51.2%51.5%51.8%52.1%52.3%52.6%52.9%53.2%53.5%53.7%54.0%54.3%54.6%54.9%55.1%55.4%55.7%56.0%56.3%56.5%56.8%57.1%57.4%57.7%57.9%58.2%58.5%58.8%59.1%59.3%59.6%59.9%60.2%60.5%60.7%61.0%61.3%61.6%61.9%62.1%62.4%62.7%63.0%63.3%63.5%63.8%64.1%64.4%64.7%64.9%65.2%65.5%65.8%66.1%66.3%66.6%66.9%67.2%67.5%67.7%68.0%68.3%68.6%68.9%69.1%69.4%69.7%70.0%70.3%70.5%70.8%71.1%71.4%71.7%71.9%72.2%72.5%72.8%73.1%73.3%73.6%73.9%74.2%74.4%74.7%75.0%75.3%75.6%75.8%76.1%76.4%76.7%77.0%77.2%77.5%77.8%78.1%78.4%78.6%78.9%79.2%79.5%79.8%80.0%80.3%80.6%80.9%81.2%81.4%81.7%82.0%82.3%82.6%82.8%83.1%83.4%83.7%84.0%84.2%84.5%84.8%85.1%85.4%85.6%85.9%86.2%86.5%86.8%87.0%87.3%87.6%87.9%88.2%88.4%88.7%89.0%89.3%89.6%89.8%90.1%90.4%90.7%91.0%91.2%91.5%91.8%92.1%92.4%92.6%92.9%93.2%93.5%93.8%94.0%94.3%94.6%94.9%95.2%95.4%95.7%96.0%96.3%96.6%96.8%97.1%97.4%97.7%98.0%98.2%98.5%98.8%99.1%99.4%99.6%99.9%100.0%
+#7 DONE 46.1s
+
+#8 [4/5] COPY src/ /opt/program/
+#8 DONE 44.6s
+
+#9 [5/5] WORKDIR /opt/program
+#9 DONE 70.6s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 23.6s done
+#10 writing image sha256:e63e02774f21ab64a8df75631b874e132b0f79dd191e7de543169145a1d7aeaf 0.0s done
+#10 naming to docker.io/library/trash-train:v1 0.0s done
+#10 DONE 23.7s
