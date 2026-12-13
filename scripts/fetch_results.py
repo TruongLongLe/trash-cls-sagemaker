@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """Tải kết quả Training Job (output.tar.gz) từ S3 và in bảng kết quả / bảng so sánh.
 
-Ví dụ:
-    python3 scripts/fetch_results.py trash-baseline-20261213-083000
-    python3 scripts/fetch_results.py <job_baseline> <job_improved_a>     # so sánh nhiều job
-
 Kết quả được giải nén vào results/<tên job>/: metrics.json, test_predictions.csv
 """
 import argparse
