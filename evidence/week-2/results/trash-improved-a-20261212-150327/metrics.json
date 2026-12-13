@@ -1,0 +1,191 @@
+{
+  "config": {
+    "freeze": "layer4",
+    "augment": 1,
+    "head": "linear",
+    "epochs": 10,
+    "batch_size": 32,
+    "lr": 0.001,
+    "backbone_lr_factor": 0.1,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "seed": 42,
+    "num_workers": 2,
+    "pretrained": 1,
+    "classes": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic"
+    ],
+    "img_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "best_val_acc": 0.9033,
+  "best_epoch": 7,
+  "train_seconds": 645,
+  "params_total": 11179077,
+  "params_trainable": 8396293,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7865620492185865,
+      "train_acc": 0.6914285714285714,
+      "val_loss": 0.5145617373784384,
+      "val_acc": 0.8233333333333334
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.343829174382346,
+      "train_acc": 0.8871428571428571,
+      "val_loss": 0.3516477616628011,
+      "val_acc": 0.88
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.22424098772662027,
+      "train_acc": 0.9221428571428572,
+      "val_loss": 0.3318109929561615,
+      "val_acc": 0.8533333333333334
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.15480322763323784,
+      "train_acc": 0.9542857142857143,
+      "val_loss": 0.3773713493347168,
+      "val_acc": 0.8766666666666667
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.10239560414637838,
+      "train_acc": 0.9692857142857143,
+      "val_loss": 0.3610750178496043,
+      "val_acc": 0.9
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.07315938647304263,
+      "train_acc": 0.9792857142857143,
+      "val_loss": 0.30617412567138674,
+      "val_acc": 0.8933333333333333
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.06584189346858434,
+      "train_acc": 0.9842857142857143,
+      "val_loss": 0.2886921719710032,
+      "val_acc": 0.9033333333333333
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.050734588567699704,
+      "train_acc": 0.9892857142857143,
+      "val_loss": 0.33168179988861085,
+      "val_acc": 0.9033333333333333
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.059375390793595995,
+      "train_acc": 0.9814285714285714,
+      "val_loss": 0.3160445054372152,
+      "val_acc": 0.9033333333333333
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.04846152480159487,
+      "train_acc": 0.99,
+      "val_loss": 0.32521915634473164,
+      "val_acc": 0.8966666666666666
+    }
+  ],
+  "test": {
+    "accuracy": 0.89,
+    "macro_f1": 0.8898,
+    "per_class": {
+      "cardboard": {
+        "precision": 0.9298,
+        "recall": 0.8833,
+        "f1": 0.906,
+        "support": 60
+      },
+      "glass": {
+        "precision": 0.8525,
+        "recall": 0.8667,
+        "f1": 0.8595,
+        "support": 60
+      },
+      "metal": {
+        "precision": 0.918,
+        "recall": 0.9333,
+        "f1": 0.9256,
+        "support": 60
+      },
+      "paper": {
+        "precision": 0.8615,
+        "recall": 0.9333,
+        "f1": 0.896,
+        "support": 60
+      },
+      "plastic": {
+        "precision": 0.8929,
+        "recall": 0.8333,
+        "f1": 0.8621,
+        "support": 60
+      }
+    },
+    "confusion_matrix": [
+      [
+        53,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        52,
+        4,
+        0,
+        4
+      ],
+      [
+        0,
+        2,
+        56,
+        0,
+        2
+      ],
+      [
+        4,
+        0,
+        0,
+        56,
+        0
+      ],
+      [
+        0,
+        7,
+        1,
+        2,
+        50
+      ]
+    ],
+    "labels": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic"
+    ]
+  }
+}

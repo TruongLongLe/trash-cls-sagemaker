@@ -1,0 +1,5 @@
+{
+  "job": "trash-improved-a-20261212-150327",
+  "billable_seconds": 767,
+  "model_artifact": "s3://trash-cls-026262619349/models/trash-improved-a-20261212-150327/output/model.tar.gz"
+}

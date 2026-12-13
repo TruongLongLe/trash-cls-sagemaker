@@ -1,0 +1,5 @@
+{
+  "job": "trash-baseline-20261212-144018",
+  "billable_seconds": 526,
+  "model_artifact": "s3://trash-cls-026262619349/models/trash-baseline-20261212-144018/output/model.tar.gz"
+}
