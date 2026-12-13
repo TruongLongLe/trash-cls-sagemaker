@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """Tạo SageMaker Training Job từ image ECR trash-train (chạy trên AWS CloudShell).
 
-Ví dụ:
-    python3 scripts/start_training.py --config baseline --wait
-    python3 scripts/start_training.py --config improved_a --wait
-    python3 scripts/start_training.py --config baseline --hp epochs=5 --dry-run
-
 Cấu hình bảo mật áp dụng cho mọi job:
   - Execution role: LabRole (Learner Lab không cho tạo role mới)
   - Mã hóa model artifact (S3) và ổ đĩa của máy train bằng khóa KMS alias/trash-cls-cmk
