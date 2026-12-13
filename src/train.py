@@ -1,19 +1,11 @@
 #!/usr/bin/env python3
 """Huấn luyện ResNet18 (transfer learning) phân loại 5 lớp rác TrashNet trên SageMaker.
 
-Chạy trong container (Bring Your Own Container). SageMaker sẽ:
-  - chép dữ liệu S3 vào /opt/ml/input/data/{train,val,test}/<lớp>/*.jpg
-  - ghi hyperparameters vào /opt/ml/input/config/hyperparameters.json
-  - sau khi script xong, nén /opt/ml/model thành model.tar.gz và /opt/ml/output/data thành output.tar.gz
-
 Hyperparameters chính:
   freeze   all | layer4 | none   (all = baseline, chỉ train lớp cuối)
   augment  0 | 1                 (tăng cường dữ liệu cho tập train)
   head     linear | mlp
   epochs, batch_size, lr, backbone_lr_factor, patience, seed, num_workers, pretrained
-
-Chạy thử ngoài SageMaker:
-  python train.py --sm-root /tmp/fake_opt_ml --epochs 1 --pretrained 0
 """
 import argparse
 import csv
@@ -31,7 +23,7 @@ from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model import build_model, count_params  # noqa: E402
+from model import build_model, count_params  
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
@@ -56,10 +48,10 @@ def parse_args():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num_workers", type=int, default=2)
     p.add_argument("--pretrained", type=int, default=1)
-    # SageMaker gọi container kèm đối số "train": parse_known_args để bỏ qua nó
+
     args, _ = p.parse_known_args()
 
-    # Ghi đè bằng hyperparameters SageMaker truyền vào (mọi giá trị đều là chuỗi)
+    # Ghi đè bằng hyperparameters SageMaker truyền vào 
     hp_file = Path(args.sm_root) / "input/config/hyperparameters.json"
     if hp_file.exists():
         hp = json.loads(hp_file.read_text())
@@ -202,7 +194,7 @@ def main():
         scheduler.step()
         history.append({"epoch": epoch, "train_loss": tr_loss, "train_acc": tr_acc,
                         "val_loss": va_loss, "val_acc": va_acc})
-        # Dòng này được CloudWatch đọc qua MetricDefinitions, giữ nguyên định dạng
+
         print(f"epoch={epoch}; train_loss={tr_loss:.4f}; train_acc={tr_acc:.4f}; "
               f"val_loss={va_loss:.4f}; val_acc={va_acc:.4f}; time={time.time() - t0:.1f}s")
         if va_acc > best_acc:
@@ -252,7 +244,7 @@ if __name__ == "__main__":
         failure = Path(os.environ.get("SM_ROOT", "/opt/ml")) / "output/failure"
         try:
             failure.parent.mkdir(parents=True, exist_ok=True)
-            failure.write_text(msg)  # SageMaker hiển thị nội dung này làm lý do thất bại
+            failure.write_text(msg) 
         except OSError:
             pass
         sys.exit(1)
