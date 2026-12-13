@@ -1,6 +1,5 @@
 """Định nghĩa mô hình ResNet18 dùng chung cho huấn luyện (train.py) và suy luận (inference ở tuần 3).
 
-Giữ định nghĩa ở một chỗ để lúc nạp lại trọng số luôn dựng đúng kiến trúc đã train.
 """
 import torch.nn as nn
 from torchvision.models import ResNet18_Weights, resnet18
