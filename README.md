@@ -11,7 +11,7 @@ Phân loại rác tái chế (TrashNet, 5 lớp) bằng transfer learning (ResNe
 
 ## Tiến độ
 - [x] Tuần 1: tìm hiểu dịch vụ, kiến trúc, KMS/S3/ECR, tag – minh chứng: `evidence/week-1/`
-- [ ] Tuần 2: dataset, train.py, Docker/ECR, Training Job
+- [x] Tuần 2: dataset, train.py, Docker/ECR, Training Job
 - [ ] Tuần 3: Endpoint, CloudWatch, load test, bảo mật
 - [ ] Tuần 4: đánh giá, phân tích lỗi, báo cáo cuối, demo
 
