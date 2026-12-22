@@ -1,0 +1,27 @@
+The push refers to repository [026262619349.dkr.ecr.us-east-1.amazonaws.com/trash-train]
+5f70bf18a086: Preparing
+60bde4135b75: Preparing
+5453c3b6ee48: Preparing
+d12097da97f9: Preparing
+b933cce2a7e6: Preparing
+670065d0925e: Preparing
+42ac3f744f4a: Preparing
+ba8ac141db80: Preparing
+012503b73dfb: Preparing
+5b1103265679: Preparing
+670065d0925e: Waiting
+42ac3f744f4a: Waiting
+ba8ac141db80: Waiting
+012503b73dfb: Waiting
+5b1103265679: Waiting
+5f70bf18a086: Pushed
+60bde4135b75: Pushed
+670065d0925e: Pushed
+42ac3f744f4a: Pushed
+d12097da97f9: Pushed
+5453c3b6ee48: Pushed
+012503b73dfb: Pushed
+ba8ac141db80: Pushed
+5b1103265679: Pushed
+b933cce2a7e6: Pushed
+v2: digest: sha256:5d99f330963f7204628c6233c5e755c4ffe7388bb0c79a5803ead5f2da9e7afc size: 2416
