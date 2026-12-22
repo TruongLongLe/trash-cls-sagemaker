@@ -209,7 +209,7 @@ def main():
     print(f"best_val_acc={best_acc:.4f}; best_epoch={best_epoch}; train_seconds={train_seconds:.0f}")
 
     # Đánh giá tập test MỘT lần với mô hình tốt nhất theo val
-    model.load_state_dict(torch.load(model_dir / "model.pth", map_location=device))
+    model.load_state_dict(torch.load(model_dir / "model.pth", map_location=device, weights_only=True))
     y_pred, conf = predict(model, test_dl, device)
     y_true = [label for _, label in test_ds.samples]
     report = classification_report(y_true, y_pred, classes)
