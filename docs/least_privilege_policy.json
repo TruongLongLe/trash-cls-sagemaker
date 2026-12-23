@@ -1,0 +1,89 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadDatasetAndModelArtifacts",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::trash-cls-026262619349/dataset/*",
+        "arn:aws:s3:::trash-cls-026262619349/models/*"
+      ]
+    },
+    {
+      "Sid": "ListOnlyProjectPrefixes",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::trash-cls-026262619349",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["dataset/*", "models/*", "batch/*"]
+        }
+      }
+    },
+    {
+      "Sid": "WriteTrainingAndBatchOutputs",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::trash-cls-026262619349/models/*",
+        "arn:aws:s3:::trash-cls-026262619349/batch/*"
+      ]
+    },
+    {
+      "Sid": "UseProjectKmsKeyOnly",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey",
+        "kms:DescribeKey"
+      ],
+      "Resource": "arn:aws:kms:us-east-1:026262619349:key/f5b5da6f-3f37-4dd1-90a7-8dc440806f01"
+    },
+    {
+      "Sid": "KmsGrantForSageMakerVolumes",
+      "Effect": "Allow",
+      "Action": "kms:CreateGrant",
+      "Resource": "arn:aws:kms:us-east-1:026262619349:key/f5b5da6f-3f37-4dd1-90a7-8dc440806f01",
+      "Condition": {
+        "Bool": { "kms:GrantIsForAWSResource": "true" }
+      }
+    },
+    {
+      "Sid": "EcrAuthToken",
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PullProjectImageOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchGetImage"
+      ],
+      "Resource": "arn:aws:ecr:us-east-1:026262619349:repository/trash-train"
+    },
+    {
+      "Sid": "WriteSageMakerLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:026262619349:log-group:/aws/sagemaker/*"
+    },
+    {
+      "Sid": "PublishSageMakerMetrics",
+      "Effect": "Allow",
+      "Action": "cloudwatch:PutMetricData",
+      "Resource": "*",
+      "Condition": {
+        "StringLike": { "cloudwatch:namespace": "/aws/sagemaker/*" }
+      }
+    }
+  ]
+}
