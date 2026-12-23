@@ -1,0 +1,49 @@
+{
+  "endpoint": "trash-cls-endpoint",
+  "model": {
+    "ModelName": "trash-ep-model-v2-20261223-095045",
+    "PrimaryContainer": {
+      "Image": "026262619349.dkr.ecr.us-east-1.amazonaws.com/trash-train:v2",
+      "ModelDataUrl": "s3://trash-cls-026262619349/models/trash-improved-a-20261212-150327/output/model.tar.gz"
+    },
+    "ExecutionRoleArn": "arn:aws:iam::026262619349:role/LabRole",
+    "EnableNetworkIsolation": true,
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "trash-cls-sagemaker"
+      },
+      {
+        "Key": "Owner",
+        "Value": "24139028"
+      },
+      {
+        "Key": "Source",
+        "Value": "trash-improved-a-20261212-150327"
+      }
+    ]
+  },
+  "endpoint_config": {
+    "EndpointConfigName": "trash-ep-config-v2-20261223-095045",
+    "ProductionVariants": [
+      {
+        "VariantName": "AllTraffic",
+        "ModelName": "trash-ep-model-v2-20261223-095045",
+        "InstanceType": "ml.m5.large",
+        "InitialInstanceCount": 1
+      }
+    ],
+    "KmsKeyId": "arn:aws:kms:us-east-1:026262619349:key/f5b5da6f-3f37-4dd1-90a7-8dc440806f01",
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "trash-cls-sagemaker"
+      },
+      {
+        "Key": "Owner",
+        "Value": "24139028"
+      }
+    ]
+  },
+  "sns_topic": "arn:aws:sns:us-east-1:026262619349:trash-cls-alerts"
+}
