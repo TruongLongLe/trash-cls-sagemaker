@@ -10,11 +10,6 @@ Các bước (chỉ ĐỌC, không thay đổi gì trong tài khoản):
   5. Kiểm tra bản đề xuất bằng IAM Access Analyzer và IAM Policy Simulator (nếu lab cho phép)
 Kết quả lưu ở results/iam-review-<thời gian>/ (các file JSON/CSV và report.md)
 
-Learner Lab không cho tạo role mới, nên đây là phân tích và đề xuất, không áp dụng thật.
-
-Ví dụ (CloudShell, thư mục gốc repo):
-  python3 scripts/iam_review.py
-  python3 scripts/iam_review.py --days 30 --max-events 2000
 """
 import argparse
 import csv
@@ -59,21 +54,31 @@ def try_call(label, fn, **kw):
 
 
 def read_role(iam, role):
+    """Đọc trust policy và các policy của role. Learner Lab có thể chặn đọc nội dung policy
+    (explicit deny), khi đó vẫn ghi lại tên/ARN policy và lý do không đọc được."""
     r = iam.get_role(RoleName=role)["Role"]
     trust = r["AssumeRolePolicyDocument"]
-    services = sorted({s for st in trust["Statement"]
+    services = sorted({s for st in as_list(trust["Statement"])
                        for s in as_list(st.get("Principal", {}).get("Service", []))})
-    policies = {}
-    for page in iam.get_paginator("list_attached_role_policies").paginate(RoleName=role):
-        for ap in page["AttachedPolicies"]:
+    policies, blocked = {}, {}
+    attached = try_call("danh sách managed policy", iam.list_attached_role_policies, RoleName=role)
+    for ap in (attached or {}).get("AttachedPolicies", []):
+        try:
             meta = iam.get_policy(PolicyArn=ap["PolicyArn"])["Policy"]
             doc = iam.get_policy_version(PolicyArn=ap["PolicyArn"],
                                          VersionId=meta["DefaultVersionId"])["PolicyVersion"]["Document"]
             policies[ap["PolicyName"]] = doc
-    for page in iam.get_paginator("list_role_policies").paginate(RoleName=role):
-        for name in page["PolicyNames"]:
+        except ClientError as e:
+            blocked[ap["PolicyName"]] = {"arn": ap["PolicyArn"], "error": e.response["Error"]["Code"],
+                                         "message": e.response["Error"]["Message"][:300]}
+    inline = try_call("danh sách inline policy", iam.list_role_policies, RoleName=role)
+    for name in (inline or {}).get("PolicyNames", []):
+        try:
             policies[f"inline:{name}"] = iam.get_role_policy(RoleName=role, PolicyName=name)["PolicyDocument"]
-    return r["Arn"], trust, services, policies
+        except ClientError as e:
+            blocked[f"inline:{name}"] = {"error": e.response["Error"]["Code"],
+                                         "message": e.response["Error"]["Message"][:300]}
+    return r["Arn"], trust, services, policies, blocked
 
 
 def analyse(policies):
@@ -133,8 +138,8 @@ def covered(action, patterns):
     return any(fnmatch.fnmatchcase(action.lower(), p.lower()) for p in patterns)
 
 
-def simulate(iam, doc, account, key_arn):
-    cases = [
+def sim_cases(account, key_arn):
+    return [
         ("s3:GetObject", f"arn:aws:s3:::{BUCKET}/dataset/train/metal/metal1.jpg", "đọc dữ liệu train"),
         ("s3:PutObject", f"arn:aws:s3:::{BUCKET}/models/job/output/model.tar.gz", "ghi model"),
         ("s3:PutObject", f"arn:aws:s3:::{BUCKET}/dataset/train/x.jpg", "ghi đè dữ liệu train"),
@@ -148,12 +153,26 @@ def simulate(iam, doc, account, key_arn):
         ("iam:CreateUser", "*", "tạo IAM user"),
         ("ec2:RunInstances", "*", "tạo máy EC2"),
     ]
+
+
+def simulate(iam, doc, account, key_arn):
+    """Mô phỏng bản policy đề xuất."""
     rows = []
-    for action, res, desc in cases:
+    for action, res, desc in sim_cases(account, key_arn):
         r = iam.simulate_custom_policy(PolicyInputList=[json.dumps(doc)], ActionNames=[action],
                                        ResourceArns=[res])["EvaluationResults"][0]
         rows.append({"action": action, "resource": res, "mo_ta": desc, "ket_qua": r["EvalDecision"]})
     return rows
+
+
+def simulate_role(iam, role_arn, account, key_arn):
+    """Mô phỏng chính LabRole hiện tại với cùng các thao tác (không cần đọc nội dung policy)."""
+    out = {}
+    for action, res, desc in sim_cases(account, key_arn):
+        r = iam.simulate_principal_policy(PolicySourceArn=role_arn, ActionNames=[action],
+                                          ResourceArns=[res])["EvaluationResults"][0]
+        out[(action, res)] = r["EvalDecision"]
+    return out
 
 
 def main():
@@ -166,11 +185,17 @@ def main():
     report = [f"# Rà soát {args.role} theo least privilege", ""]
 
     print(f"1. Đọc {args.role} ...")
-    role_arn, trust, trust_services, policies = read_role(iam, args.role)
+    role_arn, trust, trust_services, policies, blocked = read_role(iam, args.role)
     (out / "labrole_trust_policy.json").write_text(json.dumps(trust, indent=2))
-    (out / "labrole_policies.json").write_text(json.dumps(policies, indent=2))
+    (out / "labrole_policies.json").write_text(json.dumps({"readable": policies, "blocked": blocked},
+                                                          indent=2))
+    for name, b in blocked.items():
+        print(f"  KHÔNG đọc được nội dung {name}: {b['error']} (Learner Lab chặn)")
+    if blocked:
+        report += ["- Learner Lab **chặn đọc nội dung** các policy sau (explicit deny):"]
+        report += [f"  - `{n}` ({b.get('arn', '')}): {b['error']}" for n, b in blocked.items()]
     a = analyse(policies)
-    print(f"  {len(policies)} policy, {a['allow_actions']} action được Allow, "
+    print(f"  đọc được {len(policies)} policy, {a['allow_actions']} action được Allow, "
           f"{len(a['wildcard_actions'])} action dùng *, {a['statements_with_resource_star']} statement có Resource \"*\"")
     print(f"  Dịch vụ được cấp quyền ({len(a['services'])}): {', '.join(a['services'])}")
     print(f"  Dịch vụ được phép assume role ({len(trust_services)}): {', '.join(trust_services)}")
@@ -231,13 +256,18 @@ def main():
             print(f"   - {fd['findingType']}: {fd['issueCode']}")
         report.append(f"- IAM Access Analyzer validate-policy: {len(findings)} phát hiện "
                       + "".join(f"\n  - {fd['findingType']}: {fd['issueCode']}" for fd in findings))
-    sim = try_call("Policy Simulator", simulate, iam=iam, doc=proposed, account=account, key_arn=key["Arn"])
+    sim = try_call("Policy Simulator (đề xuất)", simulate, iam=iam, doc=proposed, account=account,
+                   key_arn=key["Arn"])
+    cur = try_call("Policy Simulator (LabRole hiện tại)", simulate_role, iam=iam, role_arn=role_arn,
+                   account=account, key_arn=key["Arn"]) or {}
     if sim:
-        report += ["", "## Mô phỏng bằng IAM Policy Simulator", "", "| Thao tác | Kết quả |", "|---|---|"]
-        print(f"  {'thao tác':<32}{'action':<26}kết quả")
+        report += ["", "## Mô phỏng bằng IAM Policy Simulator", "",
+                   "| Thao tác | LabRole hiện tại | Policy đề xuất |", "|---|---|---|"]
+        print(f"  {'thao tác':<32}{'action':<26}{'LabRole':<15}đề xuất")
         for r in sim:
-            print(f"  {r['mo_ta']:<32}{r['action']:<26}{r['ket_qua']}")
-            report.append(f"| {r['mo_ta']} (`{r['action']}`) | {r['ket_qua']} |")
+            r["labrole_hien_tai"] = cur.get((r["action"], r["resource"]), "?")
+            print(f"  {r['mo_ta']:<32}{r['action']:<26}{r['labrole_hien_tai']:<15}{r['ket_qua']}")
+            report.append(f"| {r['mo_ta']} (`{r['action']}`) | {r['labrole_hien_tai']} | {r['ket_qua']} |")
         (out / "policy_simulation.json").write_text(json.dumps(sim, indent=2, ensure_ascii=False))
 
     (out / "report.md").write_text("\n".join(report), encoding="utf-8")
