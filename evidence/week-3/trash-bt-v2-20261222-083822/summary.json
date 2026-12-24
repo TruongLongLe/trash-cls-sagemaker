@@ -1,0 +1,8 @@
+{
+  "transform_job": "trash-bt-v2-20261222-083822",
+  "images": 300,
+  "correct": 267,
+  "accuracy": 0.89,
+  "same_label_as_week2": 300,
+  "max_confidence_diff": 0.0
+}
