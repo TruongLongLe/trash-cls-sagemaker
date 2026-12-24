@@ -1,0 +1,10 @@
+action,so_lan
+kms:Decrypt,154
+ecr:GetDownloadUrlForLayer,36
+ecr:BatchGetImage,17
+kms:GenerateDataKey,14
+logs:CreateLogStream,6
+logs:CreateLogGroup,5
+ecr:GetAuthorizationToken,4
+kms:CreateGrant,3
+s3:GetBucketLocation,2

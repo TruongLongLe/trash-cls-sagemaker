@@ -1,0 +1,209 @@
+{
+  "readable": {
+    "AmazonSSMManagedInstanceCore": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "ssm:DescribeAssociation",
+            "ssm:GetDeployablePatchSnapshotForInstance",
+            "ssm:GetDocument",
+            "ssm:DescribeDocument",
+            "ssm:GetManifest",
+            "ssm:GetParameter",
+            "ssm:GetParameters",
+            "ssm:ListAssociations",
+            "ssm:ListInstanceAssociations",
+            "ssm:PutInventory",
+            "ssm:PutComplianceItems",
+            "ssm:PutConfigurePackageResult",
+            "ssm:UpdateAssociationStatus",
+            "ssm:UpdateInstanceAssociationStatus",
+            "ssm:UpdateInstanceInformation"
+          ],
+          "Resource": "*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "ssmmessages:CreateControlChannel",
+            "ssmmessages:CreateDataChannel",
+            "ssmmessages:OpenControlChannel",
+            "ssmmessages:OpenDataChannel"
+          ],
+          "Resource": "*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "ec2messages:AcknowledgeMessage",
+            "ec2messages:DeleteMessage",
+            "ec2messages:FailMessage",
+            "ec2messages:GetEndpoint",
+            "ec2messages:GetMessages",
+            "ec2messages:SendReply"
+          ],
+          "Resource": "*"
+        }
+      ]
+    },
+    "AmazonEKSClusterPolicy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "AmazonEKSClusterPolicy",
+          "Effect": "Allow",
+          "Action": [
+            "autoscaling:DescribeAutoScalingGroups",
+            "autoscaling:UpdateAutoScalingGroup",
+            "ec2:AttachVolume",
+            "ec2:AuthorizeSecurityGroupIngress",
+            "ec2:CreateRoute",
+            "ec2:CreateSecurityGroup",
+            "ec2:CreateTags",
+            "ec2:CreateVolume",
+            "ec2:DeleteRoute",
+            "ec2:DeleteSecurityGroup",
+            "ec2:DeleteVolume",
+            "ec2:DescribeInstances",
+            "ec2:DescribeRouteTables",
+            "ec2:DescribeSecurityGroups",
+            "ec2:DescribeSubnets",
+            "ec2:DescribeVolumes",
+            "ec2:DescribeVolumesModifications",
+            "ec2:DescribeVpcs",
+            "ec2:DescribeDhcpOptions",
+            "ec2:DescribeNetworkInterfaces",
+            "ec2:DescribeAvailabilityZones",
+            "ec2:DetachVolume",
+            "ec2:ModifyInstanceAttribute",
+            "ec2:ModifyVolume",
+            "ec2:RevokeSecurityGroupIngress",
+            "ec2:DescribeAccountAttributes",
+            "ec2:DescribeAddresses",
+            "ec2:DescribeInternetGateways",
+            "ec2:DescribeInstanceTopology",
+            "elasticloadbalancing:AddTags",
+            "elasticloadbalancing:ApplySecurityGroupsToLoadBalancer",
+            "elasticloadbalancing:AttachLoadBalancerToSubnets",
+            "elasticloadbalancing:ConfigureHealthCheck",
+            "elasticloadbalancing:CreateListener",
+            "elasticloadbalancing:CreateLoadBalancer",
+            "elasticloadbalancing:CreateLoadBalancerListeners",
+            "elasticloadbalancing:CreateLoadBalancerPolicy",
+            "elasticloadbalancing:CreateTargetGroup",
+            "elasticloadbalancing:DeleteListener",
+            "elasticloadbalancing:DeleteLoadBalancer",
+            "elasticloadbalancing:DeleteLoadBalancerListeners",
+            "elasticloadbalancing:DeleteTargetGroup",
+            "elasticloadbalancing:DeregisterInstancesFromLoadBalancer",
+            "elasticloadbalancing:DeregisterTargets",
+            "elasticloadbalancing:DescribeListeners",
+            "elasticloadbalancing:DescribeLoadBalancerAttributes",
+            "elasticloadbalancing:DescribeLoadBalancerPolicies",
+            "elasticloadbalancing:DescribeLoadBalancers",
+            "elasticloadbalancing:DescribeTargetGroupAttributes",
+            "elasticloadbalancing:DescribeTargetGroups",
+            "elasticloadbalancing:DescribeTargetHealth",
+            "elasticloadbalancing:DetachLoadBalancerFromSubnets",
+            "elasticloadbalancing:ModifyListener",
+            "elasticloadbalancing:ModifyLoadBalancerAttributes",
+            "elasticloadbalancing:ModifyTargetGroup",
+            "elasticloadbalancing:ModifyTargetGroupAttributes",
+            "elasticloadbalancing:RegisterInstancesWithLoadBalancer",
+            "elasticloadbalancing:RegisterTargets",
+            "elasticloadbalancing:SetLoadBalancerPoliciesForBackendServer",
+            "elasticloadbalancing:SetLoadBalancerPoliciesOfListener",
+            "kms:DescribeKey"
+          ],
+          "Resource": "*"
+        },
+        {
+          "Sid": "AmazonEKSClusterPolicySLRCreate",
+          "Effect": "Allow",
+          "Action": "iam:CreateServiceLinkedRole",
+          "Resource": "*",
+          "Condition": {
+            "StringEquals": {
+              "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+            }
+          }
+        },
+        {
+          "Sid": "AmazonEKSClusterPolicyENIDelete",
+          "Effect": "Allow",
+          "Action": "ec2:DeleteNetworkInterface",
+          "Resource": "*",
+          "Condition": {
+            "StringEquals": {
+              "ec2:ResourceTag/eks:eni:owner": "amazon-vpc-cni"
+            }
+          }
+        }
+      ]
+    },
+    "AmazonEC2ContainerRegistryReadOnly": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "ecr:GetAuthorizationToken",
+            "ecr:BatchCheckLayerAvailability",
+            "ecr:GetDownloadUrlForLayer",
+            "ecr:GetRepositoryPolicy",
+            "ecr:DescribeRepositories",
+            "ecr:ListImages",
+            "ecr:DescribeImages",
+            "ecr:BatchGetImage",
+            "ecr:GetLifecyclePolicy",
+            "ecr:GetLifecyclePolicyPreview",
+            "ecr:ListTagsForResource",
+            "ecr:DescribeImageScanFindings"
+          ],
+          "Resource": "*"
+        }
+      ]
+    },
+    "AmazonEKSWorkerNodePolicy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "WorkerNodePermissions",
+          "Effect": "Allow",
+          "Action": [
+            "ec2:DescribeInstances",
+            "ec2:DescribeInstanceTypes",
+            "ec2:DescribeRouteTables",
+            "ec2:DescribeSecurityGroups",
+            "ec2:DescribeSubnets",
+            "ec2:DescribeVolumes",
+            "ec2:DescribeVolumesModifications",
+            "ec2:DescribeVpcs",
+            "eks:DescribeCluster",
+            "eks-auth:AssumeRoleForPodIdentity"
+          ],
+          "Resource": "*"
+        }
+      ]
+    }
+  },
+  "blocked": {
+    "c240753a6036346l19061322t1w026262619349-VocLabPolicy3-hTzueCtJM4M9": {
+      "arn": "arn:aws:iam::026262619349:policy/c240753a6036346l19061322t1w026262619349-VocLabPolicy3-hTzueCtJM4M9",
+      "error": "AccessDenied",
+      "message": "User: arn:aws:sts::026262619349:assumed-role/voclabs/user5722222=24139028@student.hcmute.edu.vn is not authorized to perform: iam:GetPolicy on resource: policy arn:aws:iam::026262619349:policy/c240753a6036346l19061322t1w026262619349-VocLabPolicy3-hTzueCtJM4M9 with an explicit deny in an identity-bas"
+    },
+    "c240753a6036346l19061322t1w026262619349-VocLabPolicy1-cX8OPJD4MXGI": {
+      "arn": "arn:aws:iam::026262619349:policy/c240753a6036346l19061322t1w026262619349-VocLabPolicy1-cX8OPJD4MXGI",
+      "error": "AccessDenied",
+      "message": "User: arn:aws:sts::026262619349:assumed-role/voclabs/user5722222=24139028@student.hcmute.edu.vn is not authorized to perform: iam:GetPolicy on resource: policy arn:aws:iam::026262619349:policy/c240753a6036346l19061322t1w026262619349-VocLabPolicy1-cX8OPJD4MXGI with an explicit deny in an identity-bas"
+    },
+    "c240753a6036346l19061322t1w026262619349-VocLabPolicy2-X4soPw7zMlhi": {
+      "arn": "arn:aws:iam::026262619349:policy/c240753a6036346l19061322t1w026262619349-VocLabPolicy2-X4soPw7zMlhi",
+      "error": "AccessDenied",
+      "message": "User: arn:aws:sts::026262619349:assumed-role/voclabs/user5722222=24139028@student.hcmute.edu.vn is not authorized to perform: iam:GetPolicy on resource: policy arn:aws:iam::026262619349:policy/c240753a6036346l19061322t1w026262619349-VocLabPolicy2-X4soPw7zMlhi with an explicit deny in an identity-bas"
+    }
+  }
+}
