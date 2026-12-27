@@ -1,0 +1,137 @@
+{
+  "endpoint": "trash-cls-endpoint",
+  "start_utc": "2026-12-23T09:58:57.321021+00:00",
+  "end_utc": "2026-12-23T10:07:55.861349+00:00",
+  "stage_seconds": 180,
+  "stages": [
+    {
+      "rate_target_per_min": 60,
+      "sent": 180,
+      "ok": 180,
+      "errors": 0,
+      "achieved_per_min": 60.3,
+      "p50_ms": 70.8,
+      "p95_ms": 85.6,
+      "p99_ms": 100.1,
+      "mean_ms": 72.8,
+      "max_ms": 123.6,
+      "accuracy": 0.8556
+    },
+    {
+      "rate_target_per_min": 120,
+      "sent": 360,
+      "ok": 360,
+      "errors": 0,
+      "achieved_per_min": 120.3,
+      "p50_ms": 69.5,
+      "p95_ms": 77.9,
+      "p99_ms": 104.5,
+      "mean_ms": 71.1,
+      "max_ms": 131.3,
+      "accuracy": 0.875
+    },
+    {
+      "rate_target_per_min": 300,
+      "sent": 900,
+      "ok": 900,
+      "errors": 0,
+      "achieved_per_min": 300.2,
+      "p50_ms": 66.7,
+      "p95_ms": 73.1,
+      "p99_ms": 99.8,
+      "mean_ms": 68.0,
+      "max_ms": 150.8,
+      "accuracy": 0.87
+    }
+  ],
+  "cloudwatch_per_minute": [
+    {
+      "minute": "09:57",
+      "invocations": 0.0,
+      "p50_ms": null,
+      "p95_ms": null,
+      "err4xx": null,
+      "err5xx": null
+    },
+    {
+      "minute": "09:58",
+      "invocations": 8.0,
+      "p50_ms": 62.0,
+      "p95_ms": 65.3,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "09:59",
+      "invocations": 60.0,
+      "p50_ms": 60.9,
+      "p95_ms": 68.3,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:00",
+      "invocations": 60.0,
+      "p50_ms": 60.8,
+      "p95_ms": 68.6,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:01",
+      "invocations": 65.0,
+      "p50_ms": 61.2,
+      "p95_ms": 82.3,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:02",
+      "invocations": 120.0,
+      "p50_ms": 60.7,
+      "p95_ms": 67.3,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:03",
+      "invocations": 120.0,
+      "p50_ms": 60.3,
+      "p95_ms": 67.5,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:04",
+      "invocations": 132.0,
+      "p50_ms": 60.1,
+      "p95_ms": 63.2,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:05",
+      "invocations": 300.0,
+      "p50_ms": 59.3,
+      "p95_ms": 66.1,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:06",
+      "invocations": 300.0,
+      "p50_ms": 59.7,
+      "p95_ms": 63.2,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    },
+    {
+      "minute": "10:07",
+      "invocations": 280.0,
+      "p50_ms": 58.5,
+      "p95_ms": 63.3,
+      "err4xx": 0.0,
+      "err5xx": 0.0
+    }
+  ]
+}
