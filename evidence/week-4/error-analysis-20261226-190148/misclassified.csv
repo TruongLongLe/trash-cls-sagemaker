@@ -1,34 +1,34 @@
-filename,true,pred,confidence,p_true,top2,baseline_sai,nguyen_nhan
-cardboard190.jpg,cardboard,paper,0.9924,0.0062,cardboard (0.01),có,
-cardboard102.jpg,cardboard,paper,0.688,0.3117,cardboard (0.31),không,
-cardboard296.jpg,cardboard,paper,0.6367,0.278,cardboard (0.28),có,
-cardboard353.jpg,cardboard,paper,0.519,0.4779,cardboard (0.48),có,
-cardboard242.jpg,cardboard,paper,0.4708,0.0071,metal (0.37),có,
-cardboard331.jpg,cardboard,paper,0.4595,0.209,metal (0.31),có,
-cardboard128.jpg,cardboard,paper,0.4144,0.1297,plastic (0.26),có,
-plastic94.jpg,plastic,glass,1.0,0.0,cardboard (0.00),có,
-plastic469.jpg,plastic,glass,0.9967,0.0033,plastic (0.00),có,
-plastic1.jpg,plastic,glass,0.9942,0.0029,plastic (0.00),có,
-plastic95.jpg,plastic,glass,0.9814,0.0184,plastic (0.02),có,
-plastic172.jpg,plastic,glass,0.9638,0.0357,plastic (0.04),không,
-plastic23.jpg,plastic,glass,0.7404,0.2566,plastic (0.26),có,
-plastic294.jpg,plastic,glass,0.5767,0.3782,plastic (0.38),có,
-glass115.jpg,glass,metal,0.9532,0.0465,glass (0.05),không,
-glass252.jpg,glass,metal,0.9386,0.057,glass (0.06),có,
-glass213.jpg,glass,metal,0.8526,0.1367,glass (0.14),không,
-glass382.jpg,glass,metal,0.5733,0.3143,glass (0.31),có,
-glass176.jpg,glass,plastic,0.9758,0.0219,glass (0.02),không,
-glass219.jpg,glass,plastic,0.8628,0.1321,glass (0.13),không,
-glass462.jpg,glass,plastic,0.8226,0.1771,glass (0.18),có,
-glass359.jpg,glass,plastic,0.754,0.2287,glass (0.23),có,
-paper462.jpg,paper,cardboard,0.9426,0.0571,paper (0.06),có,
-paper33.jpg,paper,cardboard,0.7434,0.1685,paper (0.17),không,
-paper77.jpg,paper,cardboard,0.4382,0.3757,paper (0.38),có,
-paper229.jpg,paper,cardboard,0.4229,0.217,metal (0.33),có,
-metal358.jpg,metal,glass,0.5848,0.1937,metal (0.19),có,
-metal288.jpg,metal,glass,0.5816,0.2371,metal (0.24),có,
-metal371.jpg,metal,plastic,0.9237,0.0686,metal (0.07),không,
-metal105.jpg,metal,plastic,0.5497,0.2319,metal (0.23),không,
-plastic150.jpg,plastic,paper,0.9722,0.0237,plastic (0.02),có,
-plastic352.jpg,plastic,paper,0.7528,0.0855,cardboard (0.13),có,
-plastic188.jpg,plastic,metal,0.8767,0.1191,plastic (0.12),có,
+﻿filename,true,pred,confidence,p_true,top2,baseline_sai,nhom,nguyen_nhan
+cardboard190.jpg,cardboard,paper,0.9924,0.0062,cardboard (0.01),có,C,"Hộp sữa chua bằng bìa mỏng in màu, rất gần với giấy; nhãn giữa cardboard và paper vốn khó phân biệt"
+cardboard102.jpg,cardboard,paper,0.688,0.3117,cardboard (0.31),không,C,"Mặt trong hộp carton chụp thẳng, gợn sóng rất mờ, trông như tờ giấy trắng"
+cardboard296.jpg,cardboard,paper,0.6367,0.278,cardboard (0.28),có,C,"Tấm bìa phẳng, trơn, màu trắng xám, không thấy lớp gợn sóng"
+cardboard353.jpg,cardboard,paper,0.519,0.4779,cardboard (0.48),có,C,"Tấm bìa mỏng phẳng màu trắng, giống bì thư giấy"
+cardboard242.jpg,cardboard,paper,0.4708,0.0071,metal (0.37),có,C,"Mặt hộp in ảnh lớn, mô hình nhìn hình in như tờ quảng cáo"
+cardboard331.jpg,cardboard,paper,0.4595,0.209,metal (0.31),có,C,"Mặt hộp in chữ và hình, giống bao bì giấy"
+cardboard128.jpg,cardboard,paper,0.4144,0.1297,plastic (0.26),có,C,"Góc hộp có mặt in, không thấy cạnh gợn sóng của carton"
+plastic94.jpg,plastic,glass,1.0,0.0,cardboard (0.00),có,A,"Chai nhựa trong suốt, phản sáng, cùng dáng với chai thủy tinh"
+plastic469.jpg,plastic,glass,0.9967,0.0033,plastic (0.00),có,A,"Chai nhựa xanh lá trong suốt chụp cận, rất giống chai thủy tinh xanh"
+plastic1.jpg,plastic,glass,0.9942,0.0029,plastic (0.00),có,A,"Bình nhựa cứng màu xám trong suốt, giống chai thủy tinh màu"
+plastic95.jpg,plastic,glass,0.9814,0.0184,plastic (0.02),có,A,"Chai dầu ăn bằng nhựa màu xanh oliu, giống chai thủy tinh màu"
+plastic172.jpg,plastic,glass,0.9638,0.0357,plastic (0.04),không,B,"Chỉ thấy cổ bình và nắp nhựa màu xanh lá, giống chai thủy tinh xanh"
+plastic23.jpg,plastic,glass,0.7404,0.2566,plastic (0.26),có,B,"Chụp từ trên xuống, chủ yếu thấy nắp chai"
+plastic294.jpg,plastic,glass,0.5767,0.3782,plastic (0.38),có,B,"Chỉ thấy nắp chai, không thấy thân chai"
+glass115.jpg,glass,metal,0.9532,0.0465,glass (0.05),không,B,"Chỉ thấy miệng chai nhìn từ trên xuống, viền tối màu giống vật kim loại"
+glass252.jpg,glass,metal,0.9386,0.057,glass (0.06),có,E,"Chai thủy tinh màu nâu tối, nhãn in phủ gần hết thân chai"
+glass213.jpg,glass,metal,0.8526,0.1367,glass (0.14),không,B,"Vật thể rất nhỏ (chỉ một vòng miệng chai), gần như không có thông tin"
+glass382.jpg,glass,metal,0.5733,0.3143,glass (0.31),có,E,Lọ mứt có nhãn đỏ lớn che phần lớn thân lọ
+glass176.jpg,glass,plastic,0.9758,0.0219,glass (0.02),không,B,"Chụp quá gần và mờ, không thấy hình dạng lọ, chỉ thấy vệt sáng trong suốt"
+glass219.jpg,glass,plastic,0.8628,0.1321,glass (0.13),không,A,"Lọ thủy tinh trong suốt có nhãn, cùng dáng với chai nhựa"
+glass462.jpg,glass,plastic,0.8226,0.1771,glass (0.18),có,A,"Chai thủy tinh mờ màu trắng chụp một phần, giống chai nhựa đục"
+glass359.jpg,glass,plastic,0.754,0.2287,glass (0.23),có,A,"Lọ thủy tinh trong suốt, phản sáng, giống hộp nhựa trong"
+paper462.jpg,paper,cardboard,0.9426,0.0571,paper (0.06),có,D,"Trang tạp chí in ảnh màu xám có vân, giống bề mặt bìa carton"
+paper33.jpg,paper,cardboard,0.7434,0.1685,paper (0.17),không,D,"Giấy màu xanh dày, gấp nếp, trông giống tấm bìa"
+paper77.jpg,paper,cardboard,0.4382,0.3757,paper (0.38),có,D,"Tờ quảng cáo giấy bóng dày, in màu đậm"
+paper229.jpg,paper,cardboard,0.4229,0.217,metal (0.33),có,D,"Phong bì giấy dày, có cửa sổ và vân kẻ sọc, trông cứng như bìa"
+metal358.jpg,metal,glass,0.5848,0.1937,metal (0.19),có,E,Lon kim loại có nhãn giấy in màu phủ kín thân lon
+metal288.jpg,metal,glass,0.5816,0.2371,metal (0.24),có,F,"Lon nhôm bị bóp bẹp, màu xanh lá bóng giống chai thủy tinh xanh"
+metal371.jpg,metal,plastic,0.9237,0.0686,metal (0.07),không,F,"Lon nhôm bị bóp méo, phản sáng nhiều màu giống bao bì nhựa"
+metal105.jpg,metal,plastic,0.5497,0.2319,metal (0.23),không,F,"Lon mở nắp chụp góc nghiêng, mất hình trụ quen thuộc của lon"
+plastic150.jpg,plastic,paper,0.9722,0.0237,plastic (0.02),có,B,"Mảnh nhựa trắng rất nhỏ, phẳng, giống mẩu giấy"
+plastic352.jpg,plastic,paper,0.7528,0.0855,cardboard (0.13),có,E,"Hộp nhựa trong có nhãn giấy in màu, mô hình nhìn nhãn giấy"
+plastic188.jpg,plastic,metal,0.8767,0.1191,plastic (0.12),có,E,"Chai nhựa trong có nhãn xanh bóng và nắp trắng, nhãn phản sáng giống lon kim loại"
