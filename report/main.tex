@@ -1,0 +1,967 @@
+% =====================================================================
+% Báo cáo đồ án cuối kỳ – Cloud Computing (HCMUTE, HK1 2026–2027)
+% Biên dịch bằng XeLaTeX (Overleaf: Menu → Compiler → XeLaTeX)
+% =====================================================================
+\documentclass[13pt,a4paper,oneside]{extreport}
+
+% ---------- Ngôn ngữ, phông chữ ----------
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import,main]{vietnamese}
+\setmainfont{TeX Gyre Termes}      % tương đương Times New Roman, có sẵn trên Overleaf
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+
+% ---------- Trình bày trang ----------
+\usepackage[left=3cm,right=2cm,top=3cm,bottom=2.5cm]{geometry}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usepackage{setspace}
+\setstretch{1.3}
+\setlength{\parskip}{0.4em}
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Image Classification with Transfer Learning on SageMaker}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Tiêu đề chương ----------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\centering\bfseries\Large}{\MakeUppercase{\chaptertitlename}~\thechapter}{0.5em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5em}
+\titleformat{\section}{\bfseries\large}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection.}{0.5em}{}
+
+% ---------- Bảng, hình, mã ----------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,framesep=4pt,
+        backgroundcolor=\color{black!3},columns=fullflexible,keepspaces=true}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Liên kết ----------
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\sloppy
+\newcommand{\repo}{https://github.com/TruongLongLe/trash-cls-sagemaker}
+\newcommand{\gh}[2]{\href{\repo/blob/main/#1}{#2}}
+\newcommand{\ghtree}[2]{\href{\repo/tree/main/#1}{#2}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG}%
+  \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\appendixname}{Phụ lục}%
+  \renewcommand{\chaptername}{Chương}%
+}
+
+\begin{document}
+
+% =====================================================================
+% TRANG BÌA
+% =====================================================================
+\begin{titlepage}
+\AddToShipoutPictureBG*{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=1.2pt] ([xshift=2cm,yshift=-1.5cm]current page.north west) rectangle ([xshift=-1.5cm,yshift=1.5cm]current page.south east);
+    \draw[line width=0.5pt] ([xshift=2.12cm,yshift=-1.62cm]current page.north west) rectangle ([xshift=-1.62cm,yshift=1.62cm]current page.south east);
+  \end{tikzpicture}}
+\newgeometry{left=2.8cm,right=2.3cm,top=2.6cm,bottom=2.4cm}
+\begin{center}
+\setstretch{1.25}
+{\bfseries BỘ GIÁO DỤC VÀ ĐÀO TẠO}\\
+{\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ KỸ THUẬT TP. HCM}\\[1.4cm]
+\includegraphics[width=3cm]{logo_hcmute.png}\\[1.2cm]
+{\large\bfseries BÁO CÁO ĐỀ TÀI}\\[0.1cm]
+{\large\bfseries MÔN HỌC: ĐIỆN TOÁN ĐÁM MÂY}\\[1cm]
+{\LARGE\bfseries IMAGE CLASSIFICATION WITH\\[0.15cm] TRANSFER LEARNING ON SAGEMAKER}\\[1.5cm]
+\begin{tabular}{@{}p{5.6cm}l@{}}
+\textbf{Giảng viên hướng dẫn:} & Huỳnh Xuân Phụng \\
+\textbf{Học kỳ:} & HK1, năm học 2026--2027 \\[0.8cm]
+\textbf{Sinh viên thực hiện:} & \textbf{MSSV} \\[0.1cm]
+Lê Trương Long & 24139028 \\
+Ngô Duy Thái & 24139049 \\
+\end{tabular}
+\vfill
+{\itshape Thành phố Hồ Chí Minh, tháng 12 năm 2026}
+\end{center}
+\restoregeometry
+\end{titlepage}
+
+% =====================================================================
+% PHẦN ĐẦU
+% =====================================================================
+\pagenumbering{roman}
+
+\chapter*{LỜI CẢM ƠN}\markboth{LỜI CẢM ƠN}{}
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+Nhóm xin gửi lời cảm ơn đến thầy Huỳnh Xuân Phụng đã hướng dẫn và nhận xét từng tuần trong suốt quá trình thực hiện đồ án. Các góp ý của thầy về cách trình bày minh chứng, đối chiếu số liệu với file gốc và quản lý commit đã giúp nhóm làm việc có hệ thống hơn.
+
+Do thời gian và kinh nghiệm còn hạn chế, báo cáo khó tránh khỏi thiếu sót. Nhóm rất mong nhận được góp ý của thầy.
+
+Chúng em xin chân thành cảm ơn!
+
+\vspace{0.8cm}
+\hfill\begin{tabular}{c}
+\itshape Thành phố Hồ Chí Minh, tháng 12 năm 2026\\
+\textbf{Sinh viên thực hiện}\\
+\itshape Lê Trương Long\\
+\itshape Ngô Duy Thái
+\end{tabular}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{DANH MỤC TỪ VIẾT TẮT}\markboth{DANH MỤC TỪ VIẾT TẮT}{}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+\textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \midrule
+AWS & Amazon Web Services \\
+S3 & Amazon Simple Storage Service -- dịch vụ lưu trữ đối tượng \\
+ECR & Amazon Elastic Container Registry -- kho lưu container image \\
+KMS & AWS Key Management Service -- dịch vụ quản lý khóa mã hóa \\
+CMK & Customer Managed Key -- khóa KMS do khách hàng tự quản lý \\
+IAM & AWS Identity and Access Management \\
+SNS & Amazon Simple Notification Service \\
+CNN & Convolutional Neural Network -- mạng nơ-ron tích chập \\
+p50, p95, p99 & Phân vị 50\%, 95\%, 99\% của độ trễ \\
+SSE-KMS & Server-Side Encryption với khóa KMS \\
+CVE & Common Vulnerabilities and Exposures \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+% CHƯƠNG 1
+% =====================================================================
+\chapter{Tổng quan đề tài}
+
+\section{Đặt vấn đề}
+Phân loại rác tại nguồn là bước quan trọng để tăng tỷ lệ tái chế, nhưng phân loại thủ công tốn công và dễ sai, nhất là với các vật liệu có hình thức giống nhau như nhựa và thủy tinh, giấy và bìa carton. Một mô hình nhận dạng ảnh có thể hỗ trợ việc này, nhưng để đưa mô hình vào sử dụng thực tế cần cả một hệ thống phía sau: lưu trữ dữ liệu an toàn, huấn luyện lặp lại được, phục vụ dự đoán ổn định, giám sát lỗi và kiểm soát chi phí.
+
+Đề tài này xây dựng toàn bộ hệ thống đó trên Amazon SageMaker: mô hình phân loại 5 loại rác tái chế bằng học chuyển giao (transfer learning) trên CPU, được đóng gói thành container, huấn luyện bằng SageMaker Training Job, triển khai qua Batch Transform và Endpoint, có mã hóa bằng khóa KMS riêng, giám sát bằng CloudWatch và đánh giá kỹ các trường hợp dự đoán sai.
+
+\section{Yêu cầu của đề tài}
+\begin{table}[H]
+\centering
+\caption{Yêu cầu của đề tài}
+\label{tab:yeucau}
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+\textbf{Nhóm} & \textbf{Yêu cầu} \\ \midrule
+Cơ bản & Huấn luyện bộ phân loại ảnh bằng transfer learning (PyTorch) trên CPU, tối đa 2.000 ảnh lưu trên S3; sản phẩm gồm notebook huấn luyện, model artifact, Batch Transform hoặc Endpoint, accuracy và confusion matrix \\
+Nâng cao 1 & Đóng gói script huấn luyện thành container image trên ECR, chạy SageMaker Training Job từ image đó và viết tài liệu cho toàn bộ pipeline \\
+Nâng cao 2 & CloudWatch Alarm cho lỗi suy luận; load test bằng script với ít nhất 100 ảnh/phút, báo cáo độ trễ p95 trên loại máy được phép \\
+Nâng cao 3 & Lưu model artifact và dữ liệu với mã hóa KMS do khách hàng quản lý; rà soát quyền của role SageMaker theo nguyên tắc đặc quyền tối thiểu \\
+Nâng cao 4 & Phân tích lỗi: precision và recall từng lớp, confusion matrix, xem ít nhất 20 ảnh dự đoán sai và giải thích nguyên nhân \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ràng buộc của môi trường AWS Academy Learner Lab}
+\begin{itemize}
+  \item Chỉ dùng region \code{us-east-1} hoặc \code{us-west-2}; nhóm dùng \code{us-east-1}.
+  \item Không được tạo IAM user hay role mới, mọi dịch vụ chạy bằng role có sẵn \code{LabRole}.
+  \item Không có GPU; SageMaker chỉ cho phép một số loại máy CPU (\code{ml.t3.*}, \code{ml.m5.large}, \code{ml.m5.xlarge}, \code{ml.c5.large}, \code{ml.c5.xlarge}).
+  \item Ngân sách 50 USD cho cả tài khoản; phải dừng hoặc xóa tài nguyên sau mỗi buổi làm việc.
+  \item Mọi tài nguyên gắn tag \code{Project} và \code{Owner}; minh chứng phải thấy Account ID, Region và thời gian.
+\end{itemize}
+
+\section{Thành viên và phân công}
+\begin{table}[H]
+\centering
+\caption{Thành viên và vai trò chính}
+\begin{tabularx}{\textwidth}{llL}
+\toprule
+\textbf{Họ và tên} & \textbf{MSSV} & \textbf{Vai trò chính} \\ \midrule
+Lê Trương Long & 24139028 & Quản lý tài khoản AWS; tạo KMS, S3, ECR; chuẩn bị dữ liệu; build, push, scan image; chạy Training Job, Batch Transform, Endpoint, load test, alarm; rà soát LabRole; phân tích lỗi; tối ưu chi phí; video demo \\
+Ngô Duy Thái & 24139049 & Thiết kế kiến trúc và vẽ sơ đồ; viết code huấn luyện, serving và các script triển khai, load test, dọn dẹp, rà soát quyền; phân loại nguyên nhân lỗi; notebook, README, tài liệu pipeline; quản lý repo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kế hoạch thực hiện}
+\begin{table}[H]
+\centering
+\caption{Kế hoạch 4 tuần}
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+\textbf{Tuần} & \textbf{Công việc chính} \\ \midrule
+1 (10--11/12) & Tìm hiểu dịch vụ, thiết kế kiến trúc, vẽ sơ đồ; tạo khóa KMS, S3 bucket, ECR repository; gắn và kiểm tra tag \\
+2 (11--14/12) & Chuẩn bị TrashNet trên S3; viết code huấn luyện, Dockerfile; build, push, scan image; chạy 2 Training Job; so sánh với baseline \\
+3 (22--24/12) & Image v2 có serving, giảm lỗ hổng; Batch Transform 300 ảnh; Endpoint; load test và p95; CloudWatch Alarm và SNS; rà soát LabRole \\
+4 (27--31/12) & Phân tích lỗi; notebook; tối ưu chi phí; tài liệu pipeline; video demo; báo cáo tổng kết \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Toàn bộ mã nguồn, ảnh chụp minh chứng và file kết quả gốc được lưu tại repository \url{https://github.com/TruongLongLe/trash-cls-sagemaker}. Video demo (6 phút 42 giây): \url{https://drive.google.com/file/d/1SmYbjJhOQMHYKyyGGQrFHbFt5kBCytw_/view?usp=sharing}.
+
+% =====================================================================
+% CHƯƠNG 2
+% =====================================================================
+\chapter{Cơ sở lý thuyết}
+
+\section{Học chuyển giao và ResNet18}
+\textbf{Học chuyển giao} (transfer learning) là kỹ thuật dùng lại một mô hình đã được huấn luyện trên tập dữ liệu lớn cho một bài toán mới có ít dữ liệu hơn. Các lớp đầu của mạng CNN học được những đặc trưng chung như cạnh, góc, kết cấu bề mặt; các đặc trưng này dùng lại được cho nhiều bài toán ảnh khác nhau. Có hai cách dùng phổ biến:
+\begin{itemize}
+  \item \textbf{Trích xuất đặc trưng:} giữ nguyên toàn bộ phần thân (backbone), chỉ huấn luyện lớp phân loại cuối cùng. Cách này nhanh và ít tham số, nhưng đặc trưng không được điều chỉnh cho bài toán mới.
+  \item \textbf{Tinh chỉnh (fine-tuning):} huấn luyện thêm một số lớp cuối của backbone với learning rate nhỏ, để mạng học thêm đặc trưng riêng của dữ liệu mới.
+\end{itemize}
+
+\textbf{ResNet18} \cite{he2016resnet} là mạng CNN 18 lớp thuộc họ ResNet, dùng các kết nối tắt (residual connection) để huấn luyện mạng sâu ổn định hơn. ResNet18 có khoảng 11,2 triệu tham số, đủ nhỏ để huấn luyện trên CPU trong vài phút, phù hợp với môi trường Learner Lab không có GPU. Mạng gồm lớp tích chập đầu, 4 khối \code{layer1}--\code{layer4} và lớp kết nối đầy đủ \code{fc}. Nhóm dùng trọng số đã huấn luyện trên ImageNet từ thư viện torchvision \cite{pytorch}.
+
+\section{Bộ dữ liệu TrashNet}
+TrashNet \cite{yang2016trashnet} gồm 2.527 ảnh rác thải chụp trên nền trắng, kích thước $512\times384$, thuộc 6 lớp: cardboard, glass, metal, paper, plastic và trash. Bộ dữ liệu được phát hành theo giấy phép MIT.
+
+\section{Các dịch vụ AWS sử dụng}
+\begin{description}
+  \item[Amazon SageMaker AI.] Dịch vụ học máy được quản lý. Nhóm dùng 3 thành phần: \emph{Training Job} chạy container huấn luyện trên máy được cấp phát rồi tự tắt khi xong; \emph{Batch Transform} dự đoán hàng loạt dữ liệu trên S3; \emph{Endpoint} phục vụ dự đoán thời gian thực qua HTTPS. Container tự xây dựng phải tuân theo quy ước của SageMaker: dữ liệu và model nằm trong \code{/opt/ml}, phần serving lắng nghe cổng 8080 với hai đường dẫn \code{/ping} và \code{/invocations} \cite{awssagemaker}.
+  \item[Amazon S3.] Lưu trữ đối tượng có độ bền cao. Nhóm dùng một bucket chứa dữ liệu ảnh, model artifact và kết quả dự đoán.
+  \item[Amazon ECR.] Kho lưu container image riêng tư, có chức năng quét lỗ hổng khi đẩy image (scan on push). Bản quét cơ bản kiểm tra các gói của hệ điều hành trong image.
+  \item[AWS KMS.] Tạo và quản lý khóa mã hóa. Khóa do khách hàng quản lý (customer managed key) cho phép tự quy định ai được dùng khóa qua key policy và ghi lại mọi lần sử dụng trên CloudTrail.
+  \item[AWS IAM.] Quản lý danh tính và quyền truy cập. Nguyên tắc \emph{đặc quyền tối thiểu} (least privilege) yêu cầu chỉ cấp đúng những quyền cần cho công việc. IAM Policy Simulator cho phép thử một thao tác có được phép hay không mà không cần thực hiện thật.
+  \item[Amazon CloudWatch và SNS.] CloudWatch thu thập log và chỉ số (metric) của SageMaker, như số request, độ trễ, số lỗi 4xx/5xx, CPU. CloudWatch Alarm chuyển trạng thái khi chỉ số vượt ngưỡng và gửi thông báo qua SNS, ví dụ gửi email.
+  \item[AWS CloudTrail.] Ghi lại các lệnh gọi API quản lý (management event) trong tài khoản. Mặc định CloudTrail không ghi data event như đọc, ghi từng object trên S3.
+\end{description}
+
+\section{AWS Well-Architected Framework}
+Well-Architected Framework \cite{awswaf} là bộ nguyên tắc thiết kế hệ thống trên AWS, gồm các trụ cột vận hành xuất sắc, bảo mật, độ tin cậy, hiệu năng, tối ưu chi phí và tính bền vững. Đề tài áp dụng trực tiếp một số nguyên tắc: \emph{bảo mật ở mọi lớp} và \emph{bảo vệ dữ liệu khi lưu trữ} (KMS cho S3, ECR, ổ đĩa), \emph{chọn đúng kích thước tài nguyên} (thử nghiệm \code{ml.c5.large}), \emph{chỉ trả tiền cho phần sử dụng} (xóa endpoint sau mỗi buổi) và \emph{vận hành bằng mã nguồn} (mọi thao tác triển khai đều qua script).
+
+% =====================================================================
+% CHƯƠNG 3
+% =====================================================================
+\chapter{Thiết kế hệ thống}
+
+\section{Kiến trúc tổng thể}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{architecture.png}
+\caption{Sơ đồ kiến trúc tổng thể của hệ thống}
+\label{fig:arch}
+\end{figure}
+
+Hình~\ref{fig:arch} mô tả 4 luồng chính:
+\begin{itemize}
+  \item \textbf{Luồng dữ liệu:} ảnh TrashNet được chọn, chia tập và tải lên thư mục \code{dataset/} của S3 bucket qua CloudShell. Bucket chặn truy cập công khai và mã hóa mặc định bằng khóa KMS \code{trash-cls-cmk}.
+  \item \textbf{Luồng huấn luyện:} code huấn luyện và Dockerfile được build thành image trên CloudShell, đẩy lên ECR \code{trash-train}. SageMaker Training Job kéo image, đọc dữ liệu từ \code{dataset/}, huấn luyện ResNet18 và lưu \code{model.tar.gz} vào \code{models/}.
+  \item \textbf{Luồng suy luận:} Batch Transform dự đoán toàn bộ tập test, ghi kết quả vào \code{batch/}; Endpoint nhận từng ảnh và trả nhãn dự đoán cùng xác suất.
+  \item \textbf{Luồng giám sát:} log và chỉ số của Training Job, Endpoint gửi về CloudWatch; alarm gửi email qua SNS khi endpoint trả lỗi.
+\end{itemize}
+
+\section{Thiết kế lưu trữ và bảo mật}
+\begin{table}[H]
+\centering
+\caption{Tài nguyên nền tảng}
+\begin{tabularx}{\textwidth}{llL}
+\toprule
+\textbf{Tài nguyên} & \textbf{Tên} & \textbf{Cấu hình} \\ \midrule
+Khóa KMS & \code{trash-cls-cmk} & Đối xứng, bật tự động xoay vòng; \code{LabRole} được dùng khóa, quản trị khóa thuộc role \code{voclabs} \\
+S3 bucket & \code{trash-cls-026262619349} & Chặn truy cập công khai, versioning, mã hóa mặc định SSE-KMS; thư mục \code{dataset/}, \code{models/}, \code{batch/}, \code{reports/} \\
+ECR & \code{trash-train} & Private, mã hóa KMS, scan on push; lifecycle policy giữ tối đa 3 image \\
+Mạng & VPC mặc định & Training Job và Endpoint bật \emph{network isolation}, container không kết nối được ra Internet \\
+Tag & \code{Project}, \code{Owner} & \code{Project=trash-cls-sagemaker}, \code{Owner=24139028} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pipeline huấn luyện bằng container}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{training_pipeline.png}
+\caption{Pipeline huấn luyện bằng container trên SageMaker}
+\label{fig:pipeline}
+\end{figure}
+
+Một image duy nhất dùng cho cả huấn luyện và suy luận. Script \code{entrypoint.py} nhận tham số: \code{train} chạy \code{train.py}, \code{serve} chạy máy chủ gunicorn với ứng dụng Flask \code{serve.py} trên cổng 8080. Trọng số ResNet18 được tải sẵn khi build image, nên Training Job chạy được khi bật network isolation.
+
+\section{Thiết kế mô hình}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{model_architecture.png}
+\caption{Kiến trúc mô hình ResNet18 với hai cấu hình huấn luyện}
+\label{fig:model}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Hai cấu hình huấn luyện}
+\label{tab:configs}
+\begin{tabularx}{\textwidth}{lLL}
+\toprule
+ & \textbf{Baseline} & \textbf{Cải tiến A} \\ \midrule
+Phần được huấn luyện & Chỉ lớp \code{fc} (512 → 5) & \code{layer4} và \code{fc} \\
+Augmentation & Không & Lật, xoay, đổi màu \\
+Số tham số được huấn luyện & 2.565 & 8.396.293 \\
+Learning rate & \code{fc}: $10^{-3}$ & \code{fc}: $10^{-3}$, \code{layer4}: $10^{-4}$, giảm dần theo cosine \\
+\midrule
+Chung & \multicolumn{2}{L}{AdamW (weight decay $10^{-4}$), tối đa 10 epoch, batch 32, early stopping sau 3 epoch không cải thiện, seed 42, máy \code{ml.m5.xlarge}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Thiết kế phần suy luận và giám sát}
+\begin{itemize}
+  \item \code{GET /ping} trả \code{ok} khi model đã nạp; \code{POST /invocations} nhận ảnh JPEG, trả JSON gồm nhãn, độ tin cậy và xác suất 5 lớp; dữ liệu không phải ảnh trả lỗi 400.
+  \item Endpoint \code{trash-cls-endpoint} chạy trên \code{ml.m5.large}, ổ đĩa mã hóa KMS, network isolation.
+  \item 3 CloudWatch Alarm, chu kỳ 1 phút, gửi email qua SNS topic \code{trash-cls-alerts} (Bảng~\ref{tab:alarm}).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Cấu hình CloudWatch Alarm}
+\label{tab:alarm}
+\begin{tabularx}{\textwidth}{lll}
+\toprule
+\textbf{Alarm} & \textbf{Metric} & \textbf{Ngưỡng} \\ \midrule
+\code{trash-ep-4xx-errors} & \code{Invocation4XXErrors} (Sum) & ≥ 5 lỗi trong 1 phút \\
+\code{trash-ep-5xx-errors} & \code{Invocation5XXErrors} (Sum) & ≥ 1 lỗi trong 1 phút \\
+\code{trash-ep-latency-p95} & \code{ModelLatency} (p95) & > 500 ms trong 3 phút liên tiếp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+% CHƯƠNG 4
+% =====================================================================
+\chapter{Triển khai}
+
+\section{Thiết lập nền tảng}
+Nhóm kiểm tra \code{LabRole} có trong trust policy dịch vụ \code{sagemaker.amazonaws.com} và có quyền đọc ECR, dùng VPC mặc định (\code{172.31.0.0/16}). Sau đó tạo khóa KMS, S3 bucket và ECR repository như Bảng 3.1. Learner Lab không cho dùng Tag Editor, nên nhóm kiểm tra tag bằng AWS CLI; kết quả trả về đủ 3 tài nguyên.
+\begin{lstlisting}[language=bash]
+aws resourcegroupstaggingapi get-resources --region us-east-1 \
+  --tag-filters Key=Project,Values=trash-cls-sagemaker \
+  --query 'ResourceTagMappingList[].ResourceARN' --output table
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w1_04_kms_key.png}
+\caption{Khóa KMS \code{trash-cls-cmk}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w1_05_s3_bucket.png}
+\caption{S3 bucket và các thư mục}
+\end{figure}
+
+\section{Chuẩn bị dữ liệu}
+Lớp \code{trash} chỉ có 137 ảnh nên bị loại. Script \code{prepare\_data.py} lấy ngẫu nhiên 400 ảnh mỗi lớp (seed 42), chia 70/15/15, kiểm tra 3 tập không trùng ảnh và ghi danh sách vào \code{split.csv} để có thể tạo lại đúng bộ dữ liệu. Ảnh được đồng bộ lên \code{s3://trash-cls-026262619349/dataset/} và tự động mã hóa SSE-KMS.
+
+\begin{table}[H]
+\centering
+\caption{Phân chia dữ liệu}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Lớp} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Tổng} \\ \midrule
+Mỗi lớp (cardboard, glass, metal, paper, plastic) & 280 & 60 & 60 & 400 \\
+\textbf{Tổng} & \textbf{1.400} & \textbf{300} & \textbf{300} & \textbf{2.000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Xây dựng container image}
+\subsection{Image v1}
+Image dựa trên \code{python:3.11-slim}, cài PyTorch 2.5.1 bản CPU, nặng 1,07 GB, nén trên ECR còn 336 MB. Image v1 chỉ có chế độ huấn luyện.
+
+\subsection{Image v2 và kết quả quét lỗ hổng}
+Image v2 thêm phần serving (\code{serve.py}, \code{entrypoint.py}, Flask 3.1.3, gunicorn 2 worker), nạp model bằng \code{torch.load(..., weights\_only=True)} để không thực thi code lạ trong file model, và thêm \code{apt-get upgrade -y} để cập nhật gói hệ thống. Chạy thử trên CloudShell, ảnh \code{metal10.jpg} cho kết quả \code{metal} với độ tin cậy 0,5265, giống hệt lúc đánh giá sau training.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả quét lỗ hổng trên ECR}
+\label{tab:scan}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Image (ngày quét)} & \textbf{CRITICAL} & \textbf{HIGH} & \textbf{MEDIUM} & \textbf{LOW} \\ \midrule
+v1 (12/12) & 0 & 16 & 11 & 3 \\
+v1 (quét lại 22/12) & 2 & 17 & 15 & 3 \\
+\textbf{v2 (22/12)} & \textbf{2} & \textbf{5} & \textbf{6} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+So với v1 quét cùng ngày, v2 giảm lỗ hổng HIGH từ 17 xuống 5, các lỗi của openssl và glibc đã được vá hết. Hai lỗ hổng CRITICAL thuộc module Perl, được công bố sau ngày 12/12 (quét lại v1 không đổi gì cũng thấy). Các lỗi còn lại nằm ở perl và util-linux, chưa có bản cập nhật trên Debian 13. Ứng dụng viết bằng Python, không chạy chương trình Perl nào và endpoint bật network isolation, nên nhóm chấp nhận rủi ro này và sẽ build lại khi có bản vá.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w3_04_ecr_scan_compare.png}
+\caption{So sánh kết quả quét image v1 và v2 trên ECR}
+\end{figure}
+
+\section{Huấn luyện trên SageMaker}
+Script \code{start\_training.py} tạo Training Job với \code{LabRole}, mã hóa model artifact và ổ đĩa bằng KMS, bật network isolation, gắn tag. Nhóm chạy 2 job: \code{trash-baseline-20261212-144018} (526 giây tính tiền) và \code{trash-improved-a-20261212-150327} (767 giây). Tập test chỉ được đánh giá \textbf{một lần} sau khi đã chọn model theo tập validation. Log và các chỉ số \code{train\_loss}, \code{val\_acc}, \code{test\_acc} được ghi trên CloudWatch Logs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w2_13_train_improved_a_logs.png}
+\caption{Log CloudWatch của Training Job Cải tiến A}
+\end{figure}
+
+\section{Batch Transform}
+Script \code{batch\_transform.py} tạo SageMaker Model từ image v2 và model Cải tiến A, chạy job\\ \code{trash-bt-v2-20261222-083822} trên \code{ml.m5.large}: đọc 300 ảnh trong \code{dataset/test/}, ghi mỗi ảnh một file \code{.out} vào \code{batch/}, mã hóa đầu ra bằng KMS. Job chạy 64 giây.
+
+\section{Endpoint thời gian thực}
+Script \code{deploy.py} tạo Model, Endpoint config, Endpoint \code{trash-cls-endpoint}, SNS topic, 3 alarm và dashboard CloudWatch, sau đó gửi thử 1 ảnh mỗi lớp. Endpoint chuyển sang \code{InService} sau khoảng 150 giây. Gửi ảnh bằng AWS CLI:
+\begin{lstlisting}[language=bash]
+aws sagemaker-runtime invoke-endpoint --endpoint-name trash-cls-endpoint \
+  --content-type image/jpeg --body fileb://metal10.jpg out.json && cat out.json
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w3_11_endpoint_console.png}
+\caption{Endpoint \code{trash-cls-endpoint} trên Console}
+\end{figure}
+
+Sau mỗi buổi, \code{teardown.py} xóa Endpoint, Endpoint config, Model, alarm, dashboard và in danh sách endpoint còn lại để kiểm tra.
+
+\section{Load test, CloudWatch Alarm và SNS}
+Script \code{load\_test.py} gửi ảnh test ngẫu nhiên theo lịch cố định (không chờ request trước xong mới gửi request sau), 3 mức tải 60, 120 và 300 ảnh/phút, mỗi mức 3 phút, có 5 request làm nóng. Script lưu từng request ra \code{requests.csv}, tính p50, p95, p99 phía client và đọc thêm số liệu CloudWatch theo từng phút.
+
+Để thử alarm, nhóm gửi 20 dữ liệu không phải ảnh bằng \code{load\_test.py --bad 20}. Endpoint trả 20 lỗi 400, alarm \code{trash-ep-4xx-errors} chuyển sang trạng thái \code{In alarm} và email cảnh báo được gửi tới hộp thư sinh viên.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w3_14b_alarm_in_alarm.png}
+\caption{Alarm \code{trash-ep-4xx-errors} chuyển sang In alarm}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w3_15_alarm_email.png}
+\caption{Email cảnh báo gửi qua SNS}
+\end{figure}
+
+\section{Rà soát LabRole theo đặc quyền tối thiểu}
+Learner Lab không cho tạo hay sửa role, nên phần này là \textbf{đánh giá và đề xuất}. Script \code{iam\_review.py} chỉ đọc, gồm 5 bước: đọc trust policy và các policy của LabRole; đọc key policy KMS; đọc CloudTrail 14 ngày để lấy các action LabRole thực tế đã dùng; so sánh với policy đề xuất; kiểm chứng bằng IAM Policy Simulator.
+
+\textbf{Quyền hiện tại của LabRole:}
+\begin{itemize}
+  \item Gắn 7 policy, trong đó 3 policy chính \code{VocLabPolicy1/2/3} bị Learner Lab \textbf{chặn đọc nội dung} (explicit deny). Nhóm dùng một role mà không xem được toàn bộ quyền của nó.
+  \item Chỉ riêng 4 policy đọc được đã có 103 action trên 11 dịch vụ (ec2, eks, ssm\ldots) mà pipeline không dùng.
+  \item Trust policy cho phép 52 dịch vụ assume role, trong khi pipeline chỉ cần SageMaker.
+  \item Key policy KMS hợp lý: LabRole chỉ được dùng khóa, quản trị khóa thuộc \code{voclabs}.
+\end{itemize}
+
+\textbf{Quyền thực tế đã dùng:} CloudTrail ghi nhận LabRole dùng 9 action, nhiều nhất là \code{kms:Decrypt} (154 lần). CloudTrail không ghi data event (đọc, ghi object S3, ghi log), nên nhóm bổ sung 8 action theo chức năng của pipeline. Lần đối chiếu đầu tiên phát hiện policy đề xuất còn thiếu \code{s3:GetBucketLocation}; sau khi bổ sung, không còn action nào bị thiếu.
+
+\textbf{Policy đề xuất} (\code{docs/least\_privilege\_policy.json}) có 10 statement, 17 action trên 5 dịch vụ: chỉ đọc \code{dataset/}, \code{models/}; chỉ ghi \code{models/}, \code{batch/}; chỉ dùng khóa \code{trash-cls-cmk}; chỉ kéo image \code{trash-train}; chỉ ghi log và metric dưới \code{/aws/sagemaker/*}.
+
+\begin{table}[H]
+\centering
+\caption{Kiểm chứng bằng IAM Policy Simulator}
+\label{tab:sim}
+\begin{tabularx}{\textwidth}{Lcc}
+\toprule
+\textbf{Thao tác} & \textbf{LabRole} & \textbf{Policy đề xuất} \\ \midrule
+Đọc dữ liệu, ghi model, giải mã bằng khóa nhóm, kéo image & cho phép & cho phép \\
+Ghi đè dữ liệu train, xóa model, đọc bucket khác & cho phép & \textbf{chặn} \\
+Giải mã bằng khóa khác, xóa khóa KMS & cho phép & \textbf{chặn} \\
+Đẩy image mới lên ECR, tạo máy EC2 & cho phép & \textbf{chặn} \\
+Tạo IAM user & chặn & chặn \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Policy đề xuất vẫn đủ cho pipeline nhưng chặn 7 thao tác thừa. Ở môi trường thật, nhóm đề xuất tạo role riêng chỉ cho SageMaker assume, gắn policy này và bật CloudTrail data event cho bucket.
+
+\section{Notebook và tài liệu}
+\begin{itemize}
+  \item \code{notebooks/train\_and\_evaluate.ipynb} gom toàn bộ quy trình. Mặc định \code{RUN\_AWS = False}: đọc lại kết quả gốc trong \code{evidence/}, chạy được ở mọi máy có Python; \code{RUN\_AWS = True} gọi đúng các script đã chạy trên Learner Lab.
+  \item \code{docs/pipeline.md} hướng dẫn 8 bước dựng lại toàn bộ hệ thống, có lệnh cụ thể và ước tính chi phí.
+  \item Repo được kiểm tra bằng cách clone vào thư mục mới, chạy notebook và bấm thử toàn bộ liên kết.
+\end{itemize}
+
+% =====================================================================
+% CHƯƠNG 5
+% =====================================================================
+\chapter{Kết quả và đánh giá}
+
+\section{Kết quả huấn luyện}
+\begin{table}[H]
+\centering
+\caption{Kết quả trên tập test (300 ảnh)}
+\label{tab:train}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Chỉ số} & \textbf{Baseline} & \textbf{Cải tiến A} & \textbf{Chênh lệch} \\ \midrule
+Test accuracy & 0,7933 & \textbf{0,8900} & +9,7 điểm \\
+Test macro F1 & 0,7930 & \textbf{0,8898} & +9,7 điểm \\
+Số ảnh đoán sai & 62 & \textbf{33} & giảm 47\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w2_15_learning_curve.png}
+\caption{Đường học của hai cấu hình}
+\label{fig:lc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{w2_17_per_class_recall.png}
+\caption{Recall từng lớp của Baseline và Cải tiến A}
+\end{figure}
+
+\textbf{Nhận xét:}
+\begin{itemize}
+  \item Baseline bị giới hạn bởi số tham số học được: chỉ 2.565 tham số của lớp \code{fc} được cập nhật, nên train accuracy và val accuracy đều dừng quanh 0,83. Job tự dừng ở epoch 9.
+  \item Mở thêm \code{layer4} giúp mô hình học đặc trưng riêng của bài toán. Lớp metal và plastic tăng mạnh nhất; lỗi nhầm metal sang glass giảm từ 13 ảnh xuống 2.
+  \item Cải tiến A bắt đầu overfit sau epoch 7 (train accuracy lên 0,99 nhưng val loss tăng lại). Early stopping giữ model ở epoch tốt nhất.
+\end{itemize}
+
+\section{Batch Transform}
+Batch Transform cho 267/300 ảnh đúng, \textbf{accuracy 0,8900}, và \textbf{300/300 ảnh cùng nhãn} với dự đoán lúc đánh giá sau training, độ tin cậy lệch tối đa 0,0000. Điều này cho thấy phần serving trong image v2 tiền xử lý ảnh giống hệt lúc huấn luyện.
+
+\section{Hiệu năng endpoint}
+\begin{table}[H]
+\centering
+\caption{Kết quả load test trên \code{ml.m5.large}}
+\label{tab:load}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Mức tải (ảnh/phút)} & \textbf{Đã gửi} & \textbf{Lỗi} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} \\ \midrule
+60 & 180 & 0 & 70,8 & 85,6 & 100,1 \\
+120 & 360 & 0 & 69,5 & 77,9 & 104,5 \\
+300 & 900 & 0 & 66,7 & \textbf{73,1} & 99,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cả 1.440 request đều thành công. Ở mức 300 ảnh/phút (gấp 3 yêu cầu của đề), p95 phía client là 73,1 ms. Phía server, p95 của \code{ModelLatency} trên CloudWatch nằm trong khoảng 63--82 ms mỗi phút, CPU cao nhất khoảng 29\%, nên một máy vẫn dư tải. Trong buổi quay video ngày 27/12, chạy lại ngắn hơn (mỗi mức 1 phút) cho p95 là 78,2 ms ở 120 ảnh/phút và 92,5 ms ở 300 ảnh/phút, vẫn không có lỗi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w3_13_dashboard.png}
+\caption{Dashboard CloudWatch trong lúc load test}
+\end{figure}
+
+\section{Phân tích lỗi}
+\subsection{Precision và recall từng lớp}
+\begin{table}[H]
+\centering
+\caption{Precision, recall và F1 từng lớp (Cải tiến A)}
+\label{tab:pr}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Lớp} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\ \midrule
+cardboard & 0,9298 & 0,8833 & 0,9060 \\
+glass & 0,8525 & 0,8667 & 0,8595 \\
+metal & 0,9180 & 0,9333 & \textbf{0,9256} \\
+paper & 0,8615 & 0,9333 & 0,8960 \\
+plastic & 0,8929 & \textbf{0,8333} & 0,8621 \\ \midrule
+Macro & 0,8909 & 0,8900 & 0,8898 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\includegraphics[width=\textwidth]{fig_confusion_matrix.png}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}\centering
+\includegraphics[width=\textwidth]{fig_per_class_pr.png}
+\end{minipage}
+\caption{Confusion matrix (trái) và precision/recall từng lớp (phải)}
+\label{fig:cm}
+\end{figure}
+
+Metal nhận dạng tốt nhất. Plastic có recall thấp nhất: cứ 6 ảnh nhựa thì 1 ảnh bị nhận sai. Glass có precision thấp nhất vì nhiều ảnh nhựa bị nhận nhầm thành thủy tinh. Hai cặp nhầm hai chiều cardboard ↔ paper (11 ảnh) và plastic ↔ glass (11 ảnh) chiếm 22/33 lỗi.
+
+\subsection{Nguyên nhân các ảnh dự đoán sai}
+Nhóm xem đủ 33/33 ảnh sai và xếp vào 6 nhóm nguyên nhân (Bảng~\ref{tab:causes}). Nguyên nhân của từng ảnh được ghi trong file \code{misclassified.csv}.
+
+\begin{table}[H]
+\centering
+\caption{Nhóm nguyên nhân của 33 ảnh dự đoán sai}
+\label{tab:causes}
+\begin{tabularx}{\textwidth}{cLcL}
+\toprule
+\textbf{Nhóm} & \textbf{Nguyên nhân} & \textbf{Số ảnh} & \textbf{Ví dụ} \\ \midrule
+A & Vật liệu trong suốt: nhựa và thủy tinh cùng trong suốt, phản sáng, cùng dáng chai & 7 & \code{plastic95}: chai dầu ăn nhựa màu xanh oliu \\
+B & Chỉ thấy một phần, chụp quá gần hoặc vật quá nhỏ & 7 & \code{plastic294}: chỉ thấy nắp chai \\
+C & Bìa carton trông giống giấy: không thấy lớp gợn sóng & 7 & \code{cardboard190}: hộp bìa mỏng in màu \\
+D & Giấy trông giống bìa: giấy dày, có màu, gấp nếp & 4 & \code{paper229}: phong bì giấy dày \\
+E & Nhãn in che vật liệu & 5 & \code{metal358}: lon có nhãn giấy phủ kín \\
+F & Kim loại biến dạng hoặc chụp góc lạ & 3 & \code{metal288}: lon nhôm bị bóp bẹp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_misclassified_grid.png}
+\caption{33 ảnh dự đoán sai (nhãn thật → nhãn dự đoán, độ tin cậy)}
+\label{fig:grid}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_confidence.png}
+\caption{Phân bố độ tin cậy của ảnh dự đoán đúng và sai}
+\label{fig:conf}
+\end{figure}
+
+\textbf{Nhận xét:}
+\begin{itemize}
+  \item 12/33 ảnh sai có độ tin cậy ≥ 0,90, trong đó 6 ảnh là chai, lọ trong suốt (Hình~\ref{fig:conf}). Mô hình nhận dạng chủ yếu theo hình dạng và màu sắc, chưa phân biệt được chất liệu.
+  \item 24/33 ảnh cũng bị baseline đoán sai, nên đây phần lớn là ảnh khó thật. So với baseline (sai 62 ảnh), Cải tiến A sửa đúng 38 ảnh nhưng sai thêm 9 ảnh mới.
+  \item Một số ảnh gần như không thể đoán đúng kể cả với người, ví dụ \code{glass213} và \code{plastic150} (vật thể rất nhỏ), cho thấy giới hạn của dữ liệu.
+\end{itemize}
+
+\section{Tối ưu chi phí}
+CPU của endpoint chỉ dùng khoảng 29\% ở mức 300 ảnh/phút, nên nhóm thử loại máy rẻ hơn: dựng endpoint trên \code{ml.c5.large} và chạy đúng cấu hình load test như Bảng~\ref{tab:load}, sau đó xóa ngay.
+
+\begin{table}[H]
+\centering
+\caption{So sánh \code{ml.m5.large} và \code{ml.c5.large}}
+\label{tab:c5}
+\begin{tabularx}{\textwidth}{Lcc}
+\toprule
+ & \textbf{\code{ml.m5.large}} & \textbf{\code{ml.c5.large}} \\ \midrule
+vCPU / RAM & 2 / 8 GiB & 2 / 4 GiB \\
+Giá real-time inference (us-east-1) & 0,115 USD/giờ & khoảng 0,102 USD/giờ \\
+Lỗi & 0 / 1.440 & 0 / 1.440 \\
+p95 phía client (60 / 120 / 300 ảnh/phút) & 85,6 / 77,9 / 73,1 ms & 80,2 / 72,1 / 81,6 ms \\
+Thời gian model xử lý (CloudWatch), p50 & 58,5--62,0 ms & \textbf{53,7--56,1 ms} \\
+Thời gian model xử lý (CloudWatch), p95 & 63,2--82,3 ms & \textbf{60,7--66,4 ms} \\
+CPU cao nhất & khoảng 29\% & khoảng 27\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{w4_04_dashboard_c5.png}
+\caption{Dashboard CloudWatch của endpoint \code{ml.c5.large}}
+\end{figure}
+
+Phía server, c5 xử lý nhanh hơn khoảng 9\% và ổn định hơn; phía client hai máy xen kẽ nhau, phần chênh lệch đến từ mạng và CloudShell. Model chỉ cần CPU và dùng khoảng 19\% RAM của c5, nên \textbf{\code{ml.c5.large} là lựa chọn phù hợp hơn, rẻ hơn khoảng 11\%}.
+
+Các biện pháp tiết kiệm khác đã áp dụng: dùng Batch Transform (64 giây) thay vì để endpoint chạy liên tục; chỉ bật endpoint khi thử nghiệm và xóa ngay bằng \code{teardown.py}; huấn luyện trên CPU với early stopping (mỗi job 9--13 phút); đặt ECR lifecycle policy tự xóa image không có tag sau 1 ngày và chỉ giữ tối đa 3 image.
+
+\section{Khó khăn và cách giải quyết}
+\begin{table}[H]
+\centering
+\caption{Khó khăn gặp phải và cách giải quyết}
+\label{tab:issues}
+\begin{tabularx}{\textwidth}{LL}
+\toprule
+\textbf{Khó khăn} & \textbf{Cách giải quyết} \\ \midrule
+Image v1 chỉ có chế độ huấn luyện, chưa dùng được cho Batch Transform và Endpoint & Viết thêm \code{serve.py}, \code{entrypoint.py}, build image v2 dùng chung cho train và serve \\
+Quét lại cho thấy 2 lỗ hổng CRITICAL mới, có thể bị hiểu là do v2 gây ra & Quét lại image v1 cùng ngày để so sánh công bằng; tra cứu ngày công bố CVE và trạng thái bản vá trên Debian \\
+Learner Lab chặn đọc nội dung 3 policy chính của LabRole & Sửa \code{iam\_review.py} để không dừng khi bị chặn; dùng thêm trust policy, CloudTrail và Policy Simulator để đánh giá \\
+CloudTrail không ghi đọc, ghi object S3, nên danh sách quyền thực tế bị thiếu & Bổ sung action theo chức năng pipeline; đối chiếu lại lần hai và phát hiện thiếu \code{s3:GetBucketLocation} \\
+Các request đầu tiên của load test chậm do worker vừa khởi động & Thêm 5 request làm nóng trước khi đo \\
+Alarm cần 1--3 phút mới chuyển trạng thái & Chờ đủ thời gian rồi mới chạy \code{teardown.py}, kiểm tra cả trạng thái alarm và email \\
+Ngân sách và thời gian chạy endpoint bị giới hạn & Dựng endpoint bằng script, chỉ bật trong lúc thử nghiệm, xóa ngay và kiểm tra lại danh sách endpoint \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Chi phí dự án}
+\begin{table}[H]
+\centering
+\caption{Ngân sách Learner Lab đã dùng}
+\label{tab:cost}
+\begin{tabularx}{\textwidth}{lccL}
+\toprule
+\textbf{Thời điểm} & \textbf{Đã dùng} & \textbf{Tăng thêm} & \textbf{Hoạt động chính} \\ \midrule
+16/12 (tuần 1--2) & 0,3 USD & 0,3 USD & 2 Training Job, build và push image \\
+24/12 (tuần 3) & 0,6 USD & 0,3 USD & Batch Transform, endpoint, load test \\
+27/12 (tuần 4) & 0,7 USD & 0,1 USD & Endpoint quay video, endpoint c5 \\
+29/12 & 0,8 USD & 0,1 USD & Phần cập nhật chậm của 2 endpoint ngày 27/12, lưu trữ \\
+\textbf{31/12} & \textbf{0,9 USD} & 0,1 USD & Phí lưu trữ S3, ECR, khóa KMS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tổng chi phí cả dự án là \textbf{0,9 USD trên ngân sách 50 USD}. Đã xóa toàn bộ endpoint, endpoint config, model SageMaker, alarm, dashboard và SNS topic. Bucket S3, ECR và khóa KMS được giữ lại đến khi kết thúc học phần; sau đó nhóm xóa image, làm rỗng và xóa bucket, rồi lên lịch xóa khóa KMS.
+
+% =====================================================================
+% CHƯƠNG 6
+% =====================================================================
+\chapter{Kết luận và hướng phát triển}
+
+\section{Kết quả đạt được}
+\begin{table}[H]
+\centering
+\caption{Đối chiếu yêu cầu và kết quả}
+\label{tab:summary}
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+\textbf{Yêu cầu} & \textbf{Kết quả} \\ \midrule
+Transfer learning trên CPU, ≤ 2.000 ảnh trên S3 & ResNet18, 2.000 ảnh TrashNet; test accuracy 0,7933 → 0,8900 \\
+Notebook, model artifact & \code{train\_and\_evaluate.ipynb}; \code{model.tar.gz} trên S3, mã hóa KMS \\
+Batch Transform, Endpoint & Batch Transform 300 ảnh, trùng 300/300 nhãn; endpoint \code{ml.m5.large} \\
+Accuracy, confusion matrix & Có cho cả 2 cấu hình và cho Batch Transform \\
+Nâng cao 1: pipeline container & Một image cho train và serve, scan on push, tài liệu \code{pipeline.md} \\
+Nâng cao 2: alarm, load test & 3 alarm và SNS đã thử thực tế; 300 ảnh/phút, p95 73,1 ms, 0 lỗi \\
+Nâng cao 3: KMS, least privilege & Khóa KMS riêng cho dữ liệu, model, ổ đĩa; rà soát LabRole, policy đề xuất 17 action \\
+Nâng cao 4: phân tích lỗi & Precision/recall, confusion matrix, 33/33 ảnh sai có nguyên nhân \\
+Tối ưu chi phí, dọn tài nguyên & Thí nghiệm c5 (rẻ hơn khoảng 11\%), ECR lifecycle, teardown sau mỗi buổi; tổng chi phí 0,9 USD \\
+Video demo ≤ 10 phút & 6 phút 42 giây \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hạn chế}
+\begin{itemize}
+  \item Learner Lab không cho tạo role và chặn đọc 3 policy chính của LabRole, nên policy least privilege mới dừng ở mức đề xuất và kiểm chứng bằng Policy Simulator.
+  \item Bộ dữ liệu nhỏ (2.000 ảnh, đưa vào mô hình ở kích thước 224 px), chưa đủ đa dạng cho vật liệu trong suốt và bìa carton.
+  \item Image v2 còn 2 lỗ hổng CRITICAL của Perl chưa có bản vá trên Debian 13 (ứng dụng không dùng Perl).
+  \item Endpoint chạy một máy, chưa có auto scaling.
+\end{itemize}
+
+\section{Hướng phát triển}
+\begin{itemize}
+  \item Bổ sung ảnh vật liệu trong suốt và bìa carton ở nhiều góc chụp; dùng ảnh độ phân giải cao hơn để giữ chi tiết bề mặt; tăng augmentation dạng crop.
+  \item Thử các mạng nhẹ khác như MobileNet hoặc EfficientNet để so sánh độ chính xác và độ trễ.
+  \item Ở môi trường thật: tạo role riêng cho SageMaker với policy đề xuất, bật CloudTrail data event, dùng \code{ml.c5.large} và auto scaling cho endpoint.
+  \item Tự động hóa toàn bộ pipeline bằng hạ tầng dạng mã (CloudFormation) hoặc SageMaker Pipelines.
+\end{itemize}
+
+% =====================================================================
+% TÀI LIỆU THAM KHẢO
+% =====================================================================
+\section{Tính sẵn có của dữ liệu và mã nguồn}
+Toàn bộ mã nguồn, notebook, tài liệu hướng dẫn và file kết quả gốc (log, \code{metrics.json}, kết quả Batch Transform, số liệu load test, kết quả rà soát IAM, phân tích lỗi) được công khai tại \url{https://github.com/TruongLongLe/trash-cls-sagemaker}. Notebook \code{train\_and\_evaluate.ipynb} ở chế độ \code{RUN\_AWS = False} tái hiện lại toàn bộ bảng và biểu đồ trong báo cáo mà không cần tài khoản AWS. Bộ dữ liệu TrashNet được phát hành theo giấy phép MIT.
+
+\section{Tuyên bố sử dụng công cụ AI}
+Nhóm có sử dụng Claude (Anthropic) để viết bản đầu của code, script, notebook, tài liệu và gợi ý cách trình bày báo cáo. Nhóm đã đọc hiểu, chỉnh sửa và chạy thực tế mọi phần trên AWS Learner Lab; số liệu trong báo cáo lấy từ file kết quả gốc. Chi tiết từng tuần được liệt kê ở Phụ lục~\ref{app:ai}.
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}\markboth{TÀI LIỆU THAM KHẢO}{}
+\bibitem{he2016resnet} K. He, X. Zhang, S. Ren, J. Sun, ``Deep Residual Learning for Image Recognition'', \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2016.
+\bibitem{yang2016trashnet} M. Yang, G. Thung, ``Classification of Trash for Recyclability Status'', CS229 Project Report, Stanford University, 2016. Dữ liệu: \url{https://github.com/garythung/trashnet}.
+\bibitem{pytorch} PyTorch và torchvision, tài liệu chính thức, \url{https://pytorch.org/vision/stable/models.html}.
+\bibitem{awssagemaker} Amazon Web Services, \emph{Amazon SageMaker AI Developer Guide} -- Use your own training and inference containers, \url{https://docs.aws.amazon.com/sagemaker/}.
+\bibitem{awswaf} Amazon Web Services, \emph{AWS Well-Architected Framework}, \url{https://docs.aws.amazon.com/wellarchitected/}.
+\bibitem{awsacademy} AWS Academy, \emph{Cloud Foundations} và \emph{Learner Lab}, tài liệu môn học.
+\end{thebibliography}
+
+% =====================================================================
+% PHỤ LỤC
+% =====================================================================
+\appendix
+
+\chapter{Worklog 4 tuần}
+
+\begin{longtable}{p{1.4cm}p{2.6cm}p{9.2cm}c}
+\caption{Worklog tuần 1}\\
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endhead
+10/12 & Ngô Duy Thái & Đọc tài liệu Learner Lab, Readme; tìm hiểu SageMaker, S3, ECR, KMS, CloudWatch & 3 \\
+11/12 & Ngô Duy Thái & Thiết kế kiến trúc, vẽ sơ đồ trên draw.io, chỉnh sửa theo góp ý & 3 \\
+10/12 & Ngô Duy Thái & Tìm và so sánh một số bộ dữ liệu, tạo repo GitHub & 1 \\
+11/12 & Ngô Duy Thái & Viết mục 2, 3 và tổng hợp báo cáo & 2 \\
+10/12 & Lê Trương Long & Tìm hiểu giới hạn Learner Lab, IAM, LabRole & 2 \\
+11/12 & Lê Trương Long & Kiểm tra LabRole, VPC; tạo KMS key, bật rotation; chụp minh chứng & 2 \\
+11/12 & Lê Trương Long & Tạo S3 bucket, ECR repo; kiểm tra tag bằng CLI & 2 \\
+11/12 & Lê Trương Long & Viết mục 1, 4, 5, 6; kiểm tra chi phí, dọn dẹp tài nguyên & 2 \\ \midrule
+\multicolumn{4}{l}{\textbf{Tổng:} Ngô Duy Thái 9 giờ, Lê Trương Long 8 giờ} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{1.4cm}p{2.6cm}p{9.2cm}c}
+\caption{Worklog tuần 2}\\
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endhead
+11/12 & Lê Trương Long & Tìm hiểu TrashNet, viết và chạy thử \code{prepare\_data.py} & 2 \\
+12/12 & Lê Trương Long & Chạy \code{prepare\_data.py} trên CloudShell, đưa 2.000 ảnh lên S3, kiểm tra mã hóa, chụp minh chứng & 1,5 \\
+12/12 & Lê Trương Long & Build image, test offline, push lên ECR, đọc kết quả scan & 1,5 \\
+12/12 & Lê Trương Long & Chạy 2 Training Job, lấy kết quả, chụp minh chứng Console và CloudWatch & 1,5 \\
+13/12 & Lê Trương Long & Đẩy minh chứng lên GitHub, vẽ biểu đồ kết quả bằng \code{plot\_results.py} & 1,5 \\
+13/12 & Lê Trương Long & Tổng hợp báo cáo tuần 2 & 1 \\
+12/12 & Ngô Duy Thái & Tìm hiểu SageMaker Training Job với container tự build (cấu trúc \code{/opt/ml}, hyperparameters, output) & 1,5 \\
+12/12 & Ngô Duy Thái & Viết và chạy thử \code{model.py}, \code{train.py}, Dockerfile & 3 \\
+12/12 & Ngô Duy Thái & Viết \code{start\_training.py}, \code{fetch\_results.py}; quản lý nhánh, merge repo & 1,5 \\
+13/12 & Ngô Duy Thái & Vẽ sơ đồ pipeline và kiến trúc mô hình trên draw.io & 2 \\
+14/12 & Ngô Duy Thái & Chỉnh sửa sơ đồ theo góp ý, xuất lại ảnh; rà soát báo cáo & 1 \\ \midrule
+\multicolumn{4}{l}{\textbf{Tổng:} Lê Trương Long 9 giờ, Ngô Duy Thái 9 giờ} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{1.4cm}p{2.6cm}p{9.2cm}c}
+\caption{Worklog tuần 3}\\
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endhead
+22/12 & Lê Trương Long & Build image v2, chạy thử serving trên CloudShell, push lên ECR & 1,5 \\
+22/12 & Lê Trương Long & Đọc kết quả scan, quét lại v1 để so sánh, thử thêm một phương án image nền khác (kết quả kém hơn nên không dùng) & 1,5 \\
+22/12 & Lê Trương Long & Chạy Batch Transform 300 ảnh, đối chiếu với tuần 2 & 1 \\
+23/12 & Lê Trương Long & Triển khai endpoint, load test, thử alarm và SNS, dọn tài nguyên & 2 \\
+23/12 & Lê Trương Long & Sắp xếp và đẩy minh chứng image v2, Batch Transform, endpoint lên GitHub & 1 \\
+24/12 & Lê Trương Long & Chạy rà soát LabRole, chụp minh chứng IAM và KMS & 0,5 \\
+24/12 & Lê Trương Long & Viết báo cáo phần image v2, Batch Transform, endpoint, load test, alarm & 2,5 \\
+22/12 & Ngô Duy Thái & Tìm hiểu serving trên SageMaker; viết \code{serve.py}, \code{entrypoint.py}, Dockerfile v2 & 2 \\
+23/12 & Ngô Duy Thái & Viết \code{deploy.py}, \code{load\_test.py}, \code{teardown.py}; tìm hiểu CloudWatch Alarm và SNS & 1,5 \\
+23/12 & Ngô Duy Thái & Tìm hiểu IAM, CloudTrail; viết \code{iam\_review.py} và policy đề xuất & 1,5 \\
+24/12 & Ngô Duy Thái & Phân tích kết quả rà soát LabRole, đẩy minh chứng lên GitHub & 1,5 \\
+24/12 & Ngô Duy Thái & Viết báo cáo phần LabRole/KMS, chi phí, kế hoạch tuần 4 & 2 \\
+24/12 & Ngô Duy Thái & Tổng hợp worklog, danh sách commit, phần sử dụng AI & 0,5 \\ \midrule
+\multicolumn{4}{l}{\textbf{Tổng:} Lê Trương Long 10 giờ, Ngô Duy Thái 9 giờ} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{p{1.4cm}p{2.6cm}p{9.2cm}c}
+\caption{Worklog tuần 4}\\
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc} & \textbf{Giờ} \\ \midrule
+\endhead
+27/12 & Lê Trương Long & Chạy \code{error\_analysis.py} trên CloudShell (xử lý lỗi cài matplotlib), đẩy script và kết quả lên git & 0,5 \\
+27/12 & Lê Trương Long & Cập nhật tiến độ tuần 3 trong README & 0,25 \\
+27/12 & Lê Trương Long & Chuẩn bị và quay demo: kiểm tra kết quả scan ECR, tìm log training trên CloudWatch, quay lại các đoạn lỗi & 1,5 \\
+27/12 & Lê Trương Long & Chuẩn bị và quay demo: chuẩn bị tab và lệnh, dựng endpoint, gửi ảnh, load test, thử alarm và SNS, teardown, quay lại sau lần lỗi; quay cảnh phân tích lỗi & 2,5 \\
+27/12 & Lê Trương Long & Kiểm tra và hoàn thiện video demo & 0,75 \\
+27/12 & Lê Trương Long & Thí nghiệm tối ưu chi phí: endpoint \code{ml.c5.large}, load test, so sánh với m5; đặt ECR lifecycle policy & 0,75 \\
+29/12 & Lê Trương Long & Kiểm tra chi phí cuối, rà soát tài nguyên còn lại & 0,5 \\
+31/12 & Lê Trương Long & Viết báo cáo phần video, tối ưu chi phí, chi phí cuối, dọn tài nguyên & 2 \\
+27/12 & Ngô Duy Thái & Xem 33 ảnh sai, kiểm tra phân nhóm nguyên nhân, đẩy \code{misclassified.csv}; thêm notebook, chạy lại trên máy cá nhân; thêm \code{.gitignore} & 2,5 \\
+28/12 & Ngô Duy Thái & Hoàn thiện README: kết quả chính, cấu trúc repo, cách chạy, video & 1 \\
+28/12 & Ngô Duy Thái & Viết \code{docs/pipeline.md}: hướng dẫn chạy lại toàn bộ pipeline & 2 \\
+29/12 & Ngô Duy Thái & Clone repo vào thư mục mới, chạy notebook, kiểm tra các link & 0,5 \\
+31/12 & Ngô Duy Thái & Viết báo cáo tuần 4 và tổng kết dự án, ghép phần của thành viên & 3 \\
+31/12 & Ngô Duy Thái & Tổng hợp danh sách hash commit, worklog, phần sử dụng AI & 1,5 \\ \midrule
+\multicolumn{4}{l}{\textbf{Tổng:} Lê Trương Long 8,75 giờ, Ngô Duy Thái 10,5 giờ} \\
+\bottomrule
+\end{longtable}
+
+\begin{table}[H]
+\centering
+\caption{Tổng số giờ 4 tuần}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Thành viên} & \textbf{Tuần 1} & \textbf{Tuần 2} & \textbf{Tuần 3} & \textbf{Tuần 4} & \textbf{Tổng} \\ \midrule
+Lê Trương Long & 8 & 9 & 10 & 8,75 & 35,75 \\
+Ngô Duy Thái & 9 & 9 & 9 & 10,5 & 37,5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Danh sách commit chính}
+Toàn bộ lịch sử commit: \url{https://github.com/TruongLongLe/trash-cls-sagemaker/commits/main}.
+
+\begin{longtable}{p{1.6cm}p{1.2cm}p{11.2cm}}
+\caption{Các commit chính theo tuần}\\
+\toprule
+\textbf{Hash} & \textbf{Tuần} & \textbf{Nội dung} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Hash} & \textbf{Tuần} & \textbf{Nội dung} \\ \midrule
+\endhead
+\href{\repo/commit/fa3c467af68350797d9f36e42f210a8dce596d9a}{\code{fa3c467}} & 1 & Sơ đồ kiến trúc và minh chứng tuần 1 \\
+\href{\repo/commit/49cf52fa3d6ff4d75613e030978e2f06a11cb75f}{\code{49cf52f}} & 1 & Cập nhật README tuần 1 \\
+\href{\repo/commit/dde311d8b230903b72dd5fd6b3d1ff6e1e223188}{\code{dde311d}} & 2 & Script chuẩn bị dữ liệu \\
+\href{\repo/commit/65cd49003b804b9b43dbecb5d3f6cb63ef30bbbe}{\code{65cd490}} & 2 & Dockerfile \\
+\href{\repo/commit/676c77a41aeaf9b9b9672958afa776c58dc8c29a}{\code{676c77a}} & 2 & Mô hình và script huấn luyện \\
+\href{\repo/commit/ad8530f720ac34f4e283f8aee3d935e4ee08b036}{\code{ad8530f}} & 2 & Script chạy job và lấy kết quả \\
+\href{\repo/commit/6af16b2a238f7664ebeb7229d5e9773c10cb51c4}{\code{6af16b2}} & 2 & Build, push, scan image \\
+\href{\repo/commit/7f2a900746cb7359c7c57897c0ca5ebce245dadd}{\code{7f2a900}} & 2 & Kết quả 2 Training Job \\
+\href{\repo/commit/5953ea3469d22ba5543b8c11d8e4aaa7c97a2d41}{\code{5953ea3}} & 2 & Biểu đồ và số liệu gốc \\
+\href{\repo/commit/eafea848b5589836f48cca38d1c3dc9f1435a5ca}{\code{eafea84}} & 2 & Sơ đồ pipeline và kiến trúc mô hình \\
+\href{\repo/commit/1b6d7e0}{\code{1b6d7e0}}, \href{\repo/commit/5052ebf}{\code{5052ebf}}, \href{\repo/commit/deeb263}{\code{deeb263}} & 3 & Phần serving, Dockerfile v2 \\
+\href{\repo/commit/aa5981f}{\code{aa5981f}} & 3 & Script Batch Transform \\
+\href{\repo/commit/bb94ede}{\code{bb94ede}} & 3 & Minh chứng image v2 và Batch Transform \\
+\href{\repo/commit/8ea0fc6}{\code{8ea0fc6}} & 3 & Script triển khai, load test, dọn dẹp \\
+\href{\repo/commit/de45474}{\code{de45474}} & 3 & Minh chứng endpoint, load test, alarm \\
+\href{\repo/commit/3001339}{\code{3001339}}, \href{\repo/commit/1b65afe}{\code{1b65afe}} & 3 & Script rà soát LabRole và policy đề xuất \\
+\href{\repo/commit/ae6e3ce}{\code{ae6e3ce}}, \href{\repo/commit/13265df}{\code{13265df}} & 3 & Xử lý Learner Lab chặn đọc policy; bổ sung \code{s3:GetBucketLocation} \\
+\href{\repo/commit/c422906}{\code{c422906}} & 3 & Minh chứng rà soát LabRole \\
+\href{\repo/commit/0a4194a}{\code{0a4194a}}, \href{\repo/commit/13af8f5}{\code{13af8f5}} & 4 & Script và kết quả phân tích lỗi \\
+\href{\repo/commit/938f324}{\code{938f324}}, \href{\repo/commit/0299692}{\code{0299692}} & 4 & Notebook \code{train\_and\_evaluate.ipynb} \\
+\href{\repo/commit/2251ecc}{\code{2251ecc}} & 4 & Nguyên nhân 33 ảnh sai \\
+\href{\repo/commit/e99c15e}{\code{e99c15e}}, \href{\repo/commit/309dfd2}{\code{309dfd2}} & 4 & Minh chứng tối ưu chi phí (c5, ECR lifecycle) \\
+\href{\repo/commit/e943d74}{\code{e943d74}}, \href{\repo/commit/3879561}{\code{3879561}} & 4 & README hoàn chỉnh, \code{docs/pipeline.md} \\
+\href{\repo/commit/0776a67dd893a064f0258d312f939b6a9604aedd}{\code{0776a67}}, \href{\repo/commit/6063efb1d4f08ab27ba9f4db9e9f245fbfef2456}{\code{6063efb}}, \href{\repo/commit/fb4922b656774d93bd21d1c045bf150e7756beb8}{\code{fb4922b}} & 4 & Báo cáo tuần 4, cập nhật chi phí cuối trong README \\
+\bottomrule
+\end{longtable}
+
+\chapter{Khai báo sử dụng AI}\label{app:ai}
+Nhóm sử dụng Claude (Anthropic) làm công cụ hỗ trợ trong cả 4 tuần. Mọi tài nguyên đều được triển khai và chạy thực tế trên AWS Learner Lab; số liệu trong báo cáo lấy từ log và file kết quả gốc trong thư mục \code{evidence/}.
+
+\begin{longtable}{p{1.1cm}p{5.4cm}p{3.2cm}p{4.3cm}}
+\caption{Phần có sử dụng AI}\\
+\toprule
+\textbf{Tuần} & \textbf{Nội dung} & \textbf{Mức độ} & \textbf{Nhóm kiểm chứng} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Tuần} & \textbf{Nội dung} & \textbf{Mức độ} & \textbf{Nhóm kiểm chứng} \\ \midrule
+\endhead
+1 & Gợi ý nội dung tìm hiểu dịch vụ và mô tả luồng & Gợi ý, nhóm chỉnh sửa & Đối chiếu tài liệu AWS và Readme Learner Lab \\
+1 & Phác thảo sơ đồ kiến trúc, góp ý chỉnh sửa & Gợi ý bố cục & Nhóm tự vẽ lại trên draw.io \\
+1 & Hướng dẫn thao tác Console, lệnh CLI kiểm tra tag; so sánh bộ dữ liệu & Hướng dẫn, gợi ý & Nhóm tự thực hiện, tự quyết định bộ dữ liệu \\
+2 & \code{prepare\_data.py}, \code{train.py}, \code{model.py}, Dockerfile, \code{start\_training.py}, \code{fetch\_results.py}, \code{plot\_results.py} & AI viết bản đầu, nhóm đọc hiểu, chỉnh sửa & Chạy trên CloudShell và SageMaker, đối chiếu với log CloudWatch \\
+2 & Thảo luận cấu hình Baseline và Cải tiến A & Gợi ý & Nhóm tham khảo thêm tài liệu, chọn cấu hình, đo thực tế \\
+2 & Hướng dẫn build, push, scan image; phác thảo sơ đồ pipeline và mô hình & Hướng dẫn, gợi ý & Nhóm tự thực hiện, tự vẽ lại sơ đồ \\
+3 & Các script serving, Batch Transform, deploy, load test, teardown, rà soát IAM và policy đề xuất & AI viết bản đầu, nhóm đọc hiểu, chỉnh sửa & Chạy thực tế, đối chiếu với tuần 2 và CloudWatch \\
+3 & Giải thích kết quả scan, góp ý trình bày & Hướng dẫn, gợi ý & Nhóm quét lại v1 để kiểm chứng \\
+4 & \code{error\_analysis.py}, notebook, README, \code{pipeline.md} & AI viết bản đầu, nhóm đọc hiểu, chỉnh sửa & Chạy script trên CloudShell; chạy notebook trong bản clone mới; kiểm tra link \\
+4 & Phân loại nguyên nhân 33 ảnh sai & AI đề xuất nhóm nguyên nhân & Xem từng ảnh và xác nhận cách phân nhóm \\
+4 & Gợi ý nội dung trình bày video, các lệnh demo, kiểm tra video & AI gợi ý & Tự demo lại trên Learner Lab \\
+4 & Thiết kế thí nghiệm c5, tra giá máy, nháp báo cáo và bản tổng hợp này & AI gợi ý, viết nháp & Nhóm chạy thật, số liệu lấy từ file gốc trong \code{evidence/} \\
+\bottomrule
+\end{longtable}
+
+\chapter{Danh mục minh chứng}
+Ảnh chụp Console/CLI (có Account ID, Region và thời gian) và file kết quả gốc được lưu trên GitHub theo từng tuần.
+
+\begin{longtable}{p{1.2cm}p{12.8cm}}
+\caption{Minh chứng theo tuần}\\
+\toprule
+\textbf{Tuần} & \textbf{Nội dung và liên kết} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Tuần} & \textbf{Nội dung và liên kết} \\ \midrule
+\endhead
+1 & \ghtree{evidence/week-1}{evidence/week-1}: LabRole (permissions, trust), VPC mặc định, khóa KMS, S3 bucket, ECR repository, kiểm tra tag; sơ đồ kiến trúc \\
+2 & \ghtree{evidence/week-2}{evidence/week-2}: chuẩn bị dữ liệu, build và push image, kết quả scan, 2 Training Job (CLI, Console, CloudWatch), so sánh kết quả, biểu đồ, ngân sách; số liệu gốc trong \ghtree{evidence/week-2/results}{results/} \\
+3 & \ghtree{evidence/week-3}{evidence/week-3}: image v2, so sánh scan, Batch Transform, endpoint, load test, dashboard, alarm và email, teardown, rà soát LabRole, key policy KMS; số liệu gốc Batch Transform, load test, rà soát IAM \\
+4 & \ghtree{evidence/week-4}{evidence/week-4}: phân tích lỗi (biểu đồ, 33 ảnh sai, \code{misclassified.csv}), thí nghiệm \code{ml.c5.large}, ECR lifecycle policy; số liệu gốc load test c5 \\
+Tài liệu & \gh{README.md}{README.md}, \gh{docs/pipeline.md}{docs/pipeline.md}, \gh{docs/least_privilege_policy.json}{docs/least\_privilege\_policy.json}, \gh{notebooks/train_and_evaluate.ipynb}{notebooks/train\_and\_evaluate.ipynb} \\
+Video & \url{https://drive.google.com/file/d/1SmYbjJhOQMHYKyyGGQrFHbFt5kBCytw_/view?usp=sharing} \\
+\bottomrule
+\end{longtable}
+
+\end{document}
