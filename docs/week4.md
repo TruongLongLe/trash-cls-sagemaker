@@ -203,7 +203,8 @@ CPU endpoint chỉ dùng khoảng 29% ở mức 300 ảnh/phút (tuần 3), nên
 | [`309dfd2`](https://github.com/TruongLongLe/trash-cls-sagemaker/commit/309dfd2c42a30532952a3417ff5578d858096c05) | Long | 27/12 17:24 | Thay thư mục load test đẩy nhầm bằng số liệu c5 (kèm 2 commit xóa `8ba8ae8`, `02ee3da`) |
 | [`e943d74`](https://github.com/TruongLongLe/trash-cls-sagemaker/commit/e943d74675ef2bc14eddbe62dae4aec76bb83452) | Thái | 28/12 12:03 | Hoàn thiện README |
 | [`3879561`](https://github.com/TruongLongLe/trash-cls-sagemaker/commit/38795618a635cdbe1c49652d00d4aab40ae45745) | Thái | 28/12 12:04 | Thêm `docs/pipeline.md` |
-| [điền hash] | Thái | 31/12 | Thêm `docs/Week4.md` |
+| [`0776a67`](https://github.com/TruongLongLe/trash-cls-sagemaker/commit/0776a67dd893a064f0258d312f939b6a9604aedd) | Thái | 31/12 20:52 | Thêm `docs/week4.md` |
+| [`6063efb`](https://github.com/TruongLongLe/trash-cls-sagemaker/commit/6063efb1d4f08ab27ba9f4db9e9f245fbfef2456) | Long | 31/12 21:39 | Cập nhật chi phí cuối 0,9 USD trong README |
 
 Toàn bộ commit tuần 4: https://github.com/TruongLongLe/trash-cls-sagemaker/commits/main/?since=2026-12-26&until=2027-01-01
 
