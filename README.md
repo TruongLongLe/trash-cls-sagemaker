@@ -61,7 +61,7 @@ Nội dung: repo và kiến trúc → dữ liệu S3, khóa KMS → image ECR v�
 - [x] Tuần 2: dữ liệu, train.py, Docker/ECR, Training Job – [docs/Week2.md](docs/Week2.md), `evidence/week-2/`
 - [x] Tuần 3: image v2, Batch Transform, Endpoint, load test, CloudWatch Alarm, rà soát LabRole – [docs/Week3.md](docs/Week3.md), `evidence/week-3/`
 - [x] Tuần 4: phân tích lỗi, notebook, tối ưu chi phí, video demo, báo cáo cuối – `evidence/week-4/`
-
+- Báo cáo tổng hợp (LaTeX): [report/BaoCao_DoAn.pdf](report/BaoCao_DoAn.pdf), mã nguồn `report/main.tex` (biên dịch bằng XeLaTeX)
 ## Sử dụng AI
 
 Nhóm dùng Claude (Anthropic) để viết bản đầu của code, script, notebook và tài liệu. Nhóm đọc hiểu, chỉnh sửa và chạy thực tế toàn bộ trên AWS Learner Lab; số liệu trong báo cáo lấy từ file kết quả gốc trong `evidence/`. Chi tiết từng tuần nằm ở mục "Phần có sử dụng AI" của các báo cáo tuần.
