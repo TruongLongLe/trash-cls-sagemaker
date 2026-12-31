@@ -22,7 +22,7 @@ Phân loại rác tái chế (TrashNet, 5 lớp) bằng transfer learning (ResNe
 | Bảo mật | Khóa KMS `trash-cls-cmk` cho dữ liệu, model, ổ đĩa; network isolation; image v2 giảm HIGH từ 17 xuống 5; rà soát LabRole và đề xuất policy 17 action |
 | Phân tích lỗi | 33 ảnh sai, xếp thành 6 nhóm nguyên nhân; nhầm nhiều nhất: cardboard → paper, plastic → glass |
 | Tối ưu chi phí | `ml.c5.large` rẻ hơn khoảng 11% so với `ml.m5.large`, độ trễ phía server còn thấp hơn |
-| Chi phí dự án | khoảng 0,7 USD / 50 USD (Learner Lab, tính đến 27/12) |
+| Chi phí dự án | khoảng 0,9 USD / 50 USD (Learner Lab, tính đến 31/12) |
 
 ## Kiến trúc
 
